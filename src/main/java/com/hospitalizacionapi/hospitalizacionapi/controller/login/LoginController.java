@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.hospitalizacionapi.hospitalizacionapi.dto.common.ApiResponse;
 import com.hospitalizacionapi.hospitalizacionapi.dto.login.LoginRequestDto;
 import com.hospitalizacionapi.hospitalizacionapi.dto.login.LoginResponseDto;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,10 +22,10 @@ public class LoginController {
 	private LoginService loginService;
 
 	@PostMapping("/login")
-	public ResponseEntity<LoginResponseDto> login(@RequestBody LoginRequestDto request,
+	public ResponseEntity<ApiResponse<LoginResponseDto>> login(@RequestBody LoginRequestDto request,
 			HttpServletRequest httpRequest) {
 		LoginResponseDto response = loginService.login(request, httpRequest);
 
-		return ResponseEntity.ok(response);
+		return ResponseEntity.ok(ApiResponse.success("Se inició sesión", response));
 	}
 }
