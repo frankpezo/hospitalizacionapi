@@ -1,5 +1,7 @@
 package com.hospitalizacionapi.hospitalizacionapi.controller.login;
 
+import jakarta.servlet.http.HttpServletRequest;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -19,8 +21,9 @@ public class LoginController {
 	private LoginService loginService;
 
 	@PostMapping("/login")
-	public ResponseEntity<LoginResponseDto> login(@RequestBody LoginRequestDto request) {
-		LoginResponseDto response = loginService.login(request);
+	public ResponseEntity<LoginResponseDto> login(@RequestBody LoginRequestDto request,
+			HttpServletRequest httpRequest) {
+		LoginResponseDto response = loginService.login(request, httpRequest);
 
 		return ResponseEntity.ok(response);
 	}
