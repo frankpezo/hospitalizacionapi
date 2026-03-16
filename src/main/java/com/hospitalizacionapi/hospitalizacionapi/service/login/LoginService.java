@@ -15,6 +15,7 @@ import org.springframework.stereotype.Service;
 import com.hospitalizacionapi.hospitalizacionapi.dto.login.LoginRequestDto;
 import com.hospitalizacionapi.hospitalizacionapi.dto.login.LoginResponseDto;
 import com.hospitalizacionapi.hospitalizacionapi.entity.login.LoginEntity;
+import com.hospitalizacionapi.hospitalizacionapi.exception.LoginFailedException;
 import com.hospitalizacionapi.hospitalizacionapi.repository.LoginRepository;
 
 @Service
@@ -42,7 +43,7 @@ public class LoginService {
 	public LoginResponseDto login(LoginRequestDto request, HttpServletRequest httpRequest) {
 		LoginEntity login = loginRepository
 				.findByLogin(request.getLogin())
-				.orElseThrow(() -> new RuntimeException("Usuario no existe"));
+				.orElseThrow(() -> new LoginFailedException("No se pudo iniciar sesión"));
 
 		String requestPasswd = request.getPasswd() == null ? "" : request.getPasswd().trim();
 		String storedPasswd = login.getPasswd() == null ? "" : login.getPasswd().trim();
@@ -52,7 +53,7 @@ public class LoginService {
 
 		// Si la contraseña no coincide
 		if (!passwordMatches) {
-			throw new RuntimeException("Contraseña incorrecta");
+			throw new LoginFailedException("No se pudo iniciar sesión");
 		}
 
 		HttpSession session = httpRequest.getSession(true);
@@ -63,8 +64,7 @@ public class LoginService {
 
 		return new LoginResponseDto(
 				login.getIdPersonal(),
-				login.getLogin(),
-				"Login éxitoso"
+				login.getLogin()
 
 		);
 	}
