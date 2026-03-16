@@ -18,7 +18,7 @@ public class LoginService {
 	@Autowired
 	private LoginRepository loginRepository;
 
-	// Convertir texto plano a MD5
+	// Convertir texto plano a MD5 y la contraseña a UPPERCASE
 	private String md5(String input) {
 		try {
 			MessageDigest md = MessageDigest.getInstance("MD5");
