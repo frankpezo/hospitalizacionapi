@@ -5,7 +5,11 @@ import java.security.NoSuchAlgorithmException;
 import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
+
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
 import com.hospitalizacionapi.hospitalizacionapi.dto.login.LoginRequestDto;
@@ -17,6 +21,9 @@ import com.hospitalizacionapi.hospitalizacionapi.repository.LoginRepository;
 public class LoginService {
 	@Autowired
 	private LoginRepository loginRepository;
+
+	@Autowired
+	private JdbcTemplate jdbcTemplate;
 
 	// Convertir texto plano a MD5 y la contraseña a UPPERCASE
 	private String md5(String input) {
@@ -32,7 +39,7 @@ public class LoginService {
 		}
 	}
 
-	public LoginResponseDto login(LoginRequestDto request) {
+	public LoginResponseDto login(LoginRequestDto request, HttpServletRequest httpRequest) {
 		LoginEntity login = loginRepository
 				.findByLogin(request.getLogin())
 				.orElseThrow(() -> new RuntimeException("Usuario no existe"));
@@ -48,11 +55,41 @@ public class LoginService {
 			throw new RuntimeException("Contraseña incorrecta");
 		}
 
+		HttpSession session = httpRequest.getSession(true);
+		session.setMaxInactiveInterval(604800);
+		String sessionId = session.getId();
+		String ip = httpRequest.getRemoteAddr();
+		saveOrUpdateSesion(login.getIdPersonal(), sessionId, ip, "");
+
 		return new LoginResponseDto(
 				login.getIdPersonal(),
 				login.getLogin(),
 				"Login éxitoso"
 
 		);
+	}
+
+	private void saveOrUpdateSesion(String idPersonal, String idSession, String ip, String idJsp) {
+		Integer existing = jdbcTemplate.queryForObject(
+				"select count(*) from sessiones where id_session = ? and id_personal = ?",
+				Integer.class,
+				idSession,
+				idPersonal);
+
+		if (existing != null && existing > 0) {
+			jdbcTemplate.update(
+					"update sessiones set dt_acceso = sysdate, id_jsp = ? where id_personal = ? and id_session = ?",
+					idJsp,
+					idPersonal,
+					idSession);
+			return;
+		}
+
+		jdbcTemplate.update(
+				"insert into sessiones (id_personal, id_session, dt_ingreso, dt_acceso, ip, id_jsp) values (?, ?, sysdate, sysdate, ?, ?)",
+				idPersonal,
+				idSession,
+				ip,
+				idJsp);
 	}
 }
