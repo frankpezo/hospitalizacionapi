@@ -13,7 +13,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import com.hospitalizacionapi.hospitalizacionapi.service.login.LoginService;
 
 @RestController
-@RequestMapping("/api/auth")
+@RequestMapping("/api")
 public class LoginController {
 	@Autowired
 	private LoginService loginService;
