@@ -60,6 +60,11 @@ public class LoginService {
 		session.setMaxInactiveInterval(604800);
 		String sessionId = session.getId();
 		String ip = httpRequest.getRemoteAddr();
+
+		// Guardar contexto de usuario en sesión para acceso en filtros e interceptores
+		session.setAttribute("ID_PERSONAL", login.getIdPersonal());
+		session.setAttribute("LOGIN", login.getLogin());
+
 		saveOrUpdateSesion(login.getIdPersonal(), sessionId, ip, "");
 
 		return new LoginResponseDto(
