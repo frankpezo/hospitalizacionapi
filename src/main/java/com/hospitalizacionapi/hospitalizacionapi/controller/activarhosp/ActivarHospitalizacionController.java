@@ -19,47 +19,39 @@ import com.hospitalizacionapi.hospitalizacionapi.dto.activarhop.PacienteBusqueda
 import com.hospitalizacionapi.hospitalizacionapi.service.activarhosp.ActivarHospitalizacionService;
 
 @RestController
-@RequestMapping("api/activarhospitalizacion")
+@RequestMapping("api")
 public class ActivarHospitalizacionController {
 	private final ActivarHospitalizacionService service;
-	
+
 	public ActivarHospitalizacionController(ActivarHospitalizacionService service) {
-			this.service = service;
-	}	
-	
-	
-	@PostMapping("/buscar")
-	@RequireAccess(391)
-	public ResponseEntity<Map<String, Object>> buscar(@RequestBody BusquedaPacienteRequest request){
-		List<PacienteBusquedaDto> data = service.buscarPacientes(request);
-		 return ResponseEntity.ok(Map.of(
-				 "success", true,
-				 "data", data, 
-				 "total", data.size()
-				 ));
+		this.service = service;
 	}
-	
-	
-	
+
+	@PostMapping("/buscarpaciente")
+	@RequireAccess(391)
+	public ResponseEntity<Map<String, Object>> buscar(@RequestBody BusquedaPacienteRequest request) {
+		List<PacienteBusquedaDto> data = service.buscarPacientes(request);
+		return ResponseEntity.ok(Map.of(
+				"success", true,
+				"data", data,
+				"total", data.size()));
+	}
+
 	@GetMapping("/pacientes/{idPersonal}/cuentas")
 	@RequireAccess(391)
-	public ResponseEntity<Map<String, Object>> listarCuentas(@PathVariable String idPersonal){
+	public ResponseEntity<Map<String, Object>> listarCuentas(@PathVariable String idPersonal) {
 		List<CuentaInternamientoDto> data = service.listarCuentasInternamiento(idPersonal);
 		return ResponseEntity.ok(Map.of(
-				 "success", true,
-				 "data", data, 
-				 "total", data.size()
-				 ));
+				"success", true,
+				"data", data,
+				"total", data.size()));
 	}
-	
 
 	@ExceptionHandler(IllegalArgumentException.class)
-	public ResponseEntity<Map<String, Object>> handleBadRequest(IllegalArgumentException ex){
+	public ResponseEntity<Map<String, Object>> handleBadRequest(IllegalArgumentException ex) {
 		return ResponseEntity.badRequest().body(Map.of(
-					"success", false,
-					"message", ex.getMessage()
-				));
+				"success", false,
+				"message", ex.getMessage()));
 	}
-	
-	
+
 }
