@@ -1,0 +1,172 @@
+package com.hospitalizacionapi.hospitalizacionapi.service.activarhosp;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Service;
+
+import com.hospitalizacionapi.hospitalizacionapi.dto.activarhop.BusquedaPacienteRequest;
+import com.hospitalizacionapi.hospitalizacionapi.dto.activarhop.CuentaInternamientoDto;
+import com.hospitalizacionapi.hospitalizacionapi.dto.activarhop.PacienteBusquedaDto;
+
+@Service
+public class ActivarHospitalizacionService {
+
+	private final JdbcTemplate jdbcTemplate;
+
+	public ActivarHospitalizacionService(JdbcTemplate jdbcTemplate) {
+		this.jdbcTemplate = jdbcTemplate;
+	}
+
+	// Buscar por pacientes
+	public List<PacienteBusquedaDto> buscarPacientes(BusquedaPacienteRequest request) {
+		if (request == null || request.getModo() == null || request.getModo().isBlank()) {
+			throw new IllegalArgumentException("El modo de búsqueda es obligatorio");
+		}
+
+		String modo = request.getModo().trim().toUpperCase(Locale.ROOT);
+
+		return switch (modo) {
+			case "DNI" -> buscarPorDni(request.getDni());
+			case "PACIENTE" -> buscarPorPaciente(request.getApepat(), request.getApemat(), request.getNombres());
+			case "CUENTA" -> buscarPorCuenta(request.getNroCuenta());
+			default -> throw new IllegalArgumentException("Modo inválido. Use: DNI, PACIENTE o CUENTA");
+		};
+
+	}
+
+	private List<PacienteBusquedaDto> buscarPorDni(String dni) {
+		if (dni == null || dni.isBlank()) {
+			throw new IllegalArgumentException("El DNI es obligatorio");
+		}
+
+		String sql = """
+					 SELECT dp.id_personal as id_personal, TRIM(dp.apepat || ' ' || dp.apemat || ' ' || dp.nombre) AS nombre_completo, dp.numdoc as dni, cc.nro_ctacte as nro_ctacte
+					 FROM datos_personales dp
+					 LEFT JOIN ctacte_view cc
+					 		ON cc.id_personal = dp.id_personal
+					 WHERE dp.tipdoc= 'D' AND dp.numdoc= ?
+				""";
+
+		return jdbcTemplate.query(sql,
+				(rs, rowNum) -> new PacienteBusquedaDto(
+						rs.getString("id_personal"),
+						rs.getString("nombre_completo"),
+						rs.getString("dni"),
+						rs.getString("nro_ctacte")),
+				dni.trim());
+	}
+
+	private List<PacienteBusquedaDto> buscarPorPaciente(String apepat, String apemat, String nombres) {
+		boolean sinCriterios = (apepat == null || apepat.isBlank()) &&
+				(apemat == null || apemat.isBlank()) &&
+				(nombres == null || nombres.isBlank());
+
+		if (sinCriterios) {
+			throw new IllegalArgumentException("Debe enviar al menos un criterio: apPaterno, apMaterno o nombres");
+		}
+
+		StringBuilder sql = new StringBuilder("""
+						SELECT dp.id_personal as id_personal,
+						       TRIM(dp.APEPAT || ' ' || dp.APEMAT || ' ' || dp.NOMBRE) AS nombre_completo,
+				           		dp.NUMDOC AS dni,
+				           		cc.NRO_CTACTE AS nro_ctacte
+						FROM datos_personales dp
+						LEFT JOIN ctacte_view cc
+							ON cc.id_personal = dp.id_personal
+						WHERE dp.tipdoc='D'
+				""");
+
+		List<Object> params = new ArrayList<>();
+
+		if (apepat != null && !apepat.isBlank()) {
+			sql.append("AND UPPER(dp.apepat) LIKE UPPER(?)");
+			params.add("%" + apepat.trim() + "%");
+		}
+
+		if (apemat != null && !apemat.isBlank()) {
+			sql.append("AND UPPER(dp.apemat) LIKE UPPER(?)");
+			params.add("%" + apemat.trim() + "%");
+		}
+
+		// Nuevo: filtro flexible por nombres
+		if (nombres != null && !nombres.isBlank()) {
+			sql.append("AND UPPER(dp.nombre) LIKE UPPER(?)");
+			params.add("%" + nombres.trim() + "%");
+		}
+
+		sql.append("ORDER BY dp.apepat, dp.apemat, dp.nombre");
+
+		return jdbcTemplate.query(sql.toString(), (rs, rowNum) -> new PacienteBusquedaDto(
+				rs.getString("id_personal"),
+				rs.getString("nombre_completo"),
+				rs.getString("dni"),
+				rs.getString("nro_ctacte")), params.toArray());
+
+	}
+
+	private List<PacienteBusquedaDto> buscarPorCuenta(String nroCuenta) {
+		if (nroCuenta == null || nroCuenta.isBlank()) {
+			throw new IllegalArgumentException("El número de cuenta es obligatorio");
+		}
+
+		String sql = """
+					SELECT
+						 dp.ID_PERSONAL AS id_personal,
+				         TRIM(dp.APEPAT || ' ' || dp.APEMAT || ' ' || dp.NOMBRE) AS nombre_completo,
+				         dp.NUMDOC AS dni,
+				         cc.NRO_CTACTE AS nro_ctacte
+					FROM datos_personales dp
+					INNER JOIN ctacte_view cc
+						ON cc.id_personal = dp.id_personal
+					WHERE cc.nro_ctacte = ?
+				""";
+
+		return jdbcTemplate.query(sql, (rs, rowNum) -> new PacienteBusquedaDto(
+				rs.getString("id_personal"),
+				rs.getString("nombre_completo"),
+				rs.getString("dni"),
+				rs.getString("nro_ctacte")), nroCuenta.trim());
+	}
+
+	public List<CuentaInternamientoDto> listarCuentasInternamiento(String idPersonal) {
+		if (idPersonal == null || idPersonal.isBlank()) {
+			throw new IllegalArgumentException("ID PERSONAL INVÁLIDO");
+		}
+
+		String sql = """
+					 SELECT
+					 	hi.id_int as id_int,
+					 	hi.id_ctacte as id_ctacte,
+					 	cc.nro_ctacte as nro_ctacte,
+					 	cc.plan as plan,
+					 	cc.atencion as atencion,
+					 	cc.consumo as consumo,
+					 	cc.compania as compania,
+					 	cc.empresa as empresa
+					 FROM hosp_int hi
+					 INNER JOIN ctacte_view cc
+					 		ON cc.id_ctacte = hi.id_ctacte
+					 WHERE hi.id_personal = ?
+					 ORDER BY hi.id_int DESC
+				""";
+
+		return jdbcTemplate.query(
+				sql,
+				(rs, rowNum) -> new CuentaInternamientoDto(
+						rs.getString("id_int"),
+						rs.getString("id_ctacte"),
+						rs.getString("nro_ctacte"),
+						rs.getString("plan"),
+						rs.getString("atencion"),
+						rs.getString("consumo"),
+						rs.getString("compania"),
+						rs.getString("empresa")),
+				idPersonal);
+
+	}
+
+}

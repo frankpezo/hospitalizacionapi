@@ -30,12 +30,17 @@ public class SessionAuthFilter extends OncePerRequestFilter {
 	@Override
 	protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
 			throws ServletException, IOException {
-
-		HttpSession session = request.getSession(false);
-		if (session == null) {
-			response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Sesión no iniciada");
+		// Validar header X-AREA-ID
+		String areaId = request.getHeader("X-AREA-ID");
+		if (areaId == null || areaId.isBlank()) {
+			response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+			response.setContentType("application/json");
+			response.getWriter().write(
+					"{\"success\":false,\"message\":\"Debe enviar el header X-AREA-ID para acceder a este recurso\"}");
 			return;
 		}
+
+		HttpSession session = request.getSession(false);
 
 		String idPersonal = (String) session.getAttribute("ID_PERSONAL");
 		if (idPersonal == null || idPersonal.isBlank()) {
