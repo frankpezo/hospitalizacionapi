@@ -46,17 +46,21 @@ public class ActivarHospitalizacionService {
 					 SELECT dp.id_personal as id_personal, TRIM(dp.apepat || ' ' || dp.apemat || ' ' || dp.nombre) AS nombre_completo, dp.numdoc as dni, cc.nro_ctacte as nro_ctacte
 					 FROM datos_personales dp
 					 LEFT JOIN ctacte_view cc
-					 		ON cc.id_personal = dp.id_personal
-					 WHERE dp.tipdoc= 'D' AND dp.numdoc= ?
+						 ON cc.id_personal = dp.id_personal
+					 WHERE dp.tipdoc= 'D' AND dp.numdoc= ? AND cc.nro_ctacte LIKE '800%'
 				""";
 
-		return jdbcTemplate.query(sql,
+		List<PacienteBusquedaDto> resultado = jdbcTemplate.query(sql,
 				(rs, rowNum) -> new PacienteBusquedaDto(
 						rs.getString("id_personal"),
 						rs.getString("nombre_completo"),
 						rs.getString("dni"),
 						rs.getString("nro_ctacte")),
 				dni.trim());
+		if (resultado.isEmpty()) {
+			throw new IllegalArgumentException("Persona no tiene cuenta de hospitalización");
+		}
+		return resultado;
 	}
 
 	private List<PacienteBusquedaDto> buscarPorPaciente(String apepat, String apemat, String nombres) {
@@ -70,9 +74,9 @@ public class ActivarHospitalizacionService {
 
 		StringBuilder sql = new StringBuilder("""
 						SELECT dp.id_personal as id_personal,
-						       TRIM(dp.APEPAT || ' ' || dp.APEMAT || ' ' || dp.NOMBRE) AS nombre_completo,
-				           		dp.NUMDOC AS dni,
-				           		cc.NRO_CTACTE AS nro_ctacte
+							   TRIM(dp.APEPAT || ' ' || dp.APEMAT || ' ' || dp.NOMBRE) AS nombre_completo,
+							dp.NUMDOC AS dni,
+							cc.NRO_CTACTE AS nro_ctacte
 						FROM datos_personales dp
 						LEFT JOIN ctacte_view cc
 							ON cc.id_personal = dp.id_personal
@@ -91,19 +95,24 @@ public class ActivarHospitalizacionService {
 			params.add("%" + apemat.trim() + "%");
 		}
 
-		// Nuevo: filtro flexible por nombres
 		if (nombres != null && !nombres.isBlank()) {
 			sql.append("AND UPPER(dp.nombre) LIKE UPPER(?)");
 			params.add("%" + nombres.trim() + "%");
 		}
 
+		// Solo cuentas de hospitalización
+		sql.append(" AND cc.NRO_CTACTE LIKE '800%'");
 		sql.append("ORDER BY dp.apepat, dp.apemat, dp.nombre");
 
-		return jdbcTemplate.query(sql.toString(), (rs, rowNum) -> new PacienteBusquedaDto(
+		List<PacienteBusquedaDto> resultado = jdbcTemplate.query(sql.toString(), (rs, rowNum) -> new PacienteBusquedaDto(
 				rs.getString("id_personal"),
 				rs.getString("nombre_completo"),
 				rs.getString("dni"),
 				rs.getString("nro_ctacte")), params.toArray());
+		if (resultado.isEmpty()) {
+			throw new IllegalArgumentException("Persona no tiene cuenta de hospitalización");
+		}
+		return resultado;
 
 	}
 
@@ -111,24 +120,32 @@ public class ActivarHospitalizacionService {
 		if (nroCuenta == null || nroCuenta.isBlank()) {
 			throw new IllegalArgumentException("El número de cuenta es obligatorio");
 		}
+		// Solo cuentas de hospitalización
+		if (!nroCuenta.trim().startsWith("800")) {
+			throw new IllegalArgumentException("Persona no tiene cuenta de hospitalización");
+		}
 
 		String sql = """
 					SELECT
 						 dp.ID_PERSONAL AS id_personal,
-				         TRIM(dp.APEPAT || ' ' || dp.APEMAT || ' ' || dp.NOMBRE) AS nombre_completo,
-				         dp.NUMDOC AS dni,
-				         cc.NRO_CTACTE AS nro_ctacte
+						 TRIM(dp.APEPAT || ' ' || dp.APEMAT || ' ' || dp.NOMBRE) AS nombre_completo,
+						 dp.NUMDOC AS dni,
+						 cc.NRO_CTACTE AS nro_ctacte
 					FROM datos_personales dp
 					INNER JOIN ctacte_view cc
 						ON cc.id_personal = dp.id_personal
 					WHERE cc.nro_ctacte = ?
 				""";
 
-		return jdbcTemplate.query(sql, (rs, rowNum) -> new PacienteBusquedaDto(
+		List<PacienteBusquedaDto> resultado = jdbcTemplate.query(sql, (rs, rowNum) -> new PacienteBusquedaDto(
 				rs.getString("id_personal"),
 				rs.getString("nombre_completo"),
 				rs.getString("dni"),
 				rs.getString("nro_ctacte")), nroCuenta.trim());
+		if (resultado.isEmpty()) {
+			throw new IllegalArgumentException("Persona no tiene cuenta de hospitalización");
+		}
+		return resultado;
 	}
 
 	public List<CuentaInternamientoDto> listarCuentasInternamiento(String idPersonal) {
