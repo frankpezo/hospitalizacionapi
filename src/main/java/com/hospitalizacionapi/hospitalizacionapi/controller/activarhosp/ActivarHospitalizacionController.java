@@ -30,21 +30,13 @@ public class ActivarHospitalizacionController {
 	@PostMapping("/buscarpaciente")
 	@RequireAccess(391)
 	public ResponseEntity<Map<String, Object>> buscar(@RequestBody BusquedaPacienteRequest request) {
-		// Si el modo es CUENTA, devolver detalles completos
-		if (request != null && "CUENTA".equalsIgnoreCase(request.getModo())) {
-			List<com.hospitalizacionapi.hospitalizacionapi.dto.activarhop.CuentaDetalleDto> data = service
-					.buscarPorCuentaDetalle(request.getNroCuenta());
-			return ResponseEntity.ok(Map.of(
-					"success", true,
-					"data", data,
-					"total", data.size()));
-		} else {
-			List<PacienteBusquedaDto> data = service.buscarPacientes(request);
-			return ResponseEntity.ok(Map.of(
-					"success", true,
-					"data", data,
-					"total", data.size()));
-		}
+		// Siempre usar buscarPacientes, así modo CUENTA usa buscarPorCuenta y retorna
+		// PacienteBusquedaDto
+		List<PacienteBusquedaDto> data = service.buscarPacientes(request);
+		return ResponseEntity.ok(Map.of(
+				"success", true,
+				"data", data,
+				"total", data.size()));
 	}
 
 	@GetMapping("/pacientes/{idPersonal}/cuentas")
