@@ -14,8 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.hospitalizacionapi.hospitalizacionapi.config.security.RequireAccess;
 import com.hospitalizacionapi.hospitalizacionapi.dto.activarhop.BusquedaPacienteRequest;
-import com.hospitalizacionapi.hospitalizacionapi.dto.activarhop.CuentaInternamientoDto;
-import com.hospitalizacionapi.hospitalizacionapi.dto.activarhop.PacienteBusquedaDto;
+import com.hospitalizacionapi.hospitalizacionapi.dto.activarhop.CuentaDetalleDto;
 import com.hospitalizacionapi.hospitalizacionapi.service.activarhosp.ActivarHospitalizacionService;
 
 @RestController
@@ -30,19 +29,8 @@ public class ActivarHospitalizacionController {
 	@PostMapping("/buscarpaciente")
 	@RequireAccess(391)
 	public ResponseEntity<Map<String, Object>> buscar(@RequestBody BusquedaPacienteRequest request) {
-		// Siempre usar buscarPacientes, así modo CUENTA usa buscarPorCuenta y retorna
-		// PacienteBusquedaDto
-		List<PacienteBusquedaDto> data = service.buscarPacientes(request);
-		return ResponseEntity.ok(Map.of(
-				"success", true,
-				"data", data,
-				"total", data.size()));
-	}
-
-	@GetMapping("/pacientes/{idPersonal}/cuentas")
-	@RequireAccess(391)
-	public ResponseEntity<Map<String, Object>> listarCuentas(@PathVariable String idPersonal) {
-		List<CuentaInternamientoDto> data = service.listarCuentasInternamiento(idPersonal);
+		// Llama al servicio para obtener los detalles de la cuenta
+		List<CuentaDetalleDto> data = service.buscarCuentaDetalle(null);
 		return ResponseEntity.ok(Map.of(
 				"success", true,
 				"data", data,
