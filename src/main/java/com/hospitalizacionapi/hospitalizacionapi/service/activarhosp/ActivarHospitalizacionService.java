@@ -11,6 +11,8 @@ import com.hospitalizacionapi.hospitalizacionapi.dto.activarhop.BusquedaPaciente
 import com.hospitalizacionapi.hospitalizacionapi.dto.activarhop.CuentaInternamientoDto;
 import com.hospitalizacionapi.hospitalizacionapi.dto.activarhop.PacienteBusquedaDto;
 
+import com.hospitalizacionapi.hospitalizacionapi.dto.activarhop.CuentaDetalleDto;
+
 @Service
 public class ActivarHospitalizacionService {
 
@@ -34,7 +36,37 @@ public class ActivarHospitalizacionService {
 			case "CUENTA" -> buscarPorCuenta(request.getNroCuenta());
 			default -> throw new IllegalArgumentException("Modo inválido. Use: DNI, PACIENTE o CUENTA");
 		};
+	}
 
+	// Buscar por número de cuenta (solo hospitalización)
+	private List<PacienteBusquedaDto> buscarPorCuenta(String nroCuenta) {
+		if (nroCuenta == null || nroCuenta.isBlank()) {
+			throw new IllegalArgumentException("El número de cuenta es obligatorio");
+		}
+		// Solo cuentas de hospitalización
+		if (!nroCuenta.trim().startsWith("800")) {
+			throw new IllegalArgumentException("Persona no tiene cuenta de hospitalización");
+		}
+
+		String sql = """
+				SELECT dp.id_personal as id_personal, TRIM(dp.apepat || ' ' || dp.apemat || ' ' || dp.nombre) AS nombre_completo, dp.numdoc as dni, cc.nro_ctacte as nro_ctacte
+				FROM datos_personales dp
+				LEFT JOIN ctacte_view cc
+					ON cc.id_personal = dp.id_personal
+				WHERE cc.nro_ctacte = ? AND cc.nro_ctacte LIKE '800%'
+				""";
+
+		List<PacienteBusquedaDto> resultado = jdbcTemplate.query(sql,
+				(rs, rowNum) -> new PacienteBusquedaDto(
+						rs.getString("id_personal"),
+						rs.getString("nombre_completo"),
+						rs.getString("dni"),
+						rs.getString("nro_ctacte")),
+				nroCuenta.trim());
+		if (resultado.isEmpty()) {
+			throw new IllegalArgumentException("Persona no tiene cuenta de hospitalización");
+		}
+		return resultado;
 	}
 
 	private List<PacienteBusquedaDto> buscarPorDni(String dni) {
@@ -104,11 +136,13 @@ public class ActivarHospitalizacionService {
 		sql.append(" AND cc.NRO_CTACTE LIKE '800%'");
 		sql.append("ORDER BY dp.apepat, dp.apemat, dp.nombre");
 
-		List<PacienteBusquedaDto> resultado = jdbcTemplate.query(sql.toString(), (rs, rowNum) -> new PacienteBusquedaDto(
-				rs.getString("id_personal"),
-				rs.getString("nombre_completo"),
-				rs.getString("dni"),
-				rs.getString("nro_ctacte")), params.toArray());
+		List<PacienteBusquedaDto> resultado = jdbcTemplate.query(sql.toString(),
+				(rs, rowNum) -> new PacienteBusquedaDto(
+						rs.getString("id_personal"),
+						rs.getString("nombre_completo"),
+						rs.getString("dni"),
+						rs.getString("nro_ctacte")),
+				params.toArray());
 		if (resultado.isEmpty()) {
 			throw new IllegalArgumentException("Persona no tiene cuenta de hospitalización");
 		}
@@ -116,7 +150,7 @@ public class ActivarHospitalizacionService {
 
 	}
 
-	private List<PacienteBusquedaDto> buscarPorCuenta(String nroCuenta) {
+	public List<CuentaDetalleDto> buscarPorCuentaDetalle(String nroCuenta) {
 		if (nroCuenta == null || nroCuenta.isBlank()) {
 			throw new IllegalArgumentException("El número de cuenta es obligatorio");
 		}
@@ -127,21 +161,35 @@ public class ActivarHospitalizacionService {
 
 		String sql = """
 					SELECT
-						 dp.ID_PERSONAL AS id_personal,
-						 TRIM(dp.APEPAT || ' ' || dp.APEMAT || ' ' || dp.NOMBRE) AS nombre_completo,
-						 dp.NUMDOC AS dni,
-						 cc.NRO_CTACTE AS nro_ctacte
+						 cc.NRO_CTACTE AS nroCuenta,
+						 TO_CHAR(cc.FECHA_INICIO, 'DD/MM/YYYY') AS fechaInicio,
+						 TRIM(dp.APEPAT || ' ' || dp.APEMAT || ' ' || dp.NOMBRE) AS paciente,
+						 cc.TITULAR AS titular,
+						 cc.COMPANIA AS compania,
+						 cc.EMPRESA AS empresa,
+						 cc.PLAN AS plan,
+						 cc.ATENCION AS atencion,
+						 cc.CODIGO_GGSS AS codigoGgss,
+						 cc.LIMITE AS limite,
+						 cc.CONSUMO_ACTUAL AS consumoActual
 					FROM datos_personales dp
 					INNER JOIN ctacte_view cc
 						ON cc.id_personal = dp.id_personal
 					WHERE cc.nro_ctacte = ?
 				""";
 
-		List<PacienteBusquedaDto> resultado = jdbcTemplate.query(sql, (rs, rowNum) -> new PacienteBusquedaDto(
-				rs.getString("id_personal"),
-				rs.getString("nombre_completo"),
-				rs.getString("dni"),
-				rs.getString("nro_ctacte")), nroCuenta.trim());
+		List<CuentaDetalleDto> resultado = jdbcTemplate.query(sql, (rs, rowNum) -> new CuentaDetalleDto(
+				rs.getString("nroCuenta"),
+				rs.getString("fechaInicio"),
+				rs.getString("paciente"),
+				rs.getString("titular"),
+				rs.getString("compania"),
+				rs.getString("empresa"),
+				rs.getString("plan"),
+				rs.getString("atencion"),
+				rs.getString("codigoGgss"),
+				rs.getString("limite"),
+				rs.getString("consumoActual")), nroCuenta.trim());
 		if (resultado.isEmpty()) {
 			throw new IllegalArgumentException("Persona no tiene cuenta de hospitalización");
 		}
