@@ -19,31 +19,31 @@ import jakarta.servlet.http.HttpSession;
 @RequestMapping("api/auth")
 public class AuthController {
 	private final AccessService accessService;
-	
+
 	public AuthController(AccessService accessService) {
 		this.accessService = accessService;
 	}
-	
+
 	@GetMapping("/me")
-	public ResponseEntity<ApiResponse<AuthMeResponseDto>>me(@RequestHeader("X-AREA-ID") String idArea, HttpServletRequest request){
+	public ResponseEntity<ApiResponse<AuthMeResponseDto>> me(@RequestHeader("X-AREA-ID") String idArea,
+			HttpServletRequest request) {
 		HttpSession session = request.getSession(false);
-		if(session == null) {
-				return ResponseEntity.status(401).body(ApiResponse.error("Sesión no iniciada"));
-				
+		if (session == null) {
+			return ResponseEntity.status(401).body(ApiResponse.error("Sesión no iniciada"));
+
 		}
-		
+
 		String idPersonal = (String) session.getAttribute("ID_PERSONAL");
 		String login = (String) session.getAttribute("LOGIN");
-		
-		if(idPersonal == null || idPersonal.isBlank()) {
-			 return ResponseEntity.status(401).body(ApiResponse.error("Sesión inválida") );
+
+		if (idPersonal == null || idPersonal.isBlank()) {
+			return ResponseEntity.status(401).body(ApiResponse.error("Sesión inválida"));
 		}
-		
+
 		List<Integer> accessIds = accessService.findAccessIds(idPersonal, idArea);
 		AuthMeResponseDto dto = new AuthMeResponseDto(idPersonal, login, idArea, accessIds);
-		
+
 		return ResponseEntity.ok(ApiResponse.success("Contexto cargado", dto));
 	}
-	
-	
+
 }
