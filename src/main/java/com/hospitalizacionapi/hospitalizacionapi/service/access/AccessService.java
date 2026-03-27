@@ -14,14 +14,11 @@ public class AccessService {
 	}
 
 	public List<Integer> findAccessIds(String idPersonal, String idArea) {
-		String sql = """
-				SELECT a.id_acceso
-				FROM accesos_menu a
-				JOIN accesos_user u
-					ON u.id_acceso = a.id_acceso
-				WHERE u.id_personal = ? and a.id_area=?
-				ORDER BY a.id_acceso
-				  """;
+		String sql = "SELECT a.id_acceso " +
+				"FROM accesos_menu a " +
+				"JOIN accesos_user u ON u.id_acceso = a.id_acceso " +
+				"WHERE u.id_personal = ? and a.id_area=? " +
+				"ORDER BY a.id_acceso";
 
 		return jdbcTemplate.query(
 				sql,
@@ -31,13 +28,10 @@ public class AccessService {
 	}
 
 	public boolean hasAccess(String idPersonal, String idArea, int requiredAccessId) {
-		String sql = """
-				     SELECT COUNT(1)
-				     FROM accesos_menu a
-				     JOIN accesos_user u
-				     	ON u.id_acceso = a.id_acceso
-				     WHERE u.id_personal=? AND a.id_area=? AND a.id_acceso=?
-				""";
+		String sql = "SELECT COUNT(1) " +
+				"FROM accesos_menu a " +
+				"JOIN accesos_user u ON u.id_acceso = a.id_acceso " +
+				"WHERE u.id_personal=? AND a.id_area=? AND a.id_acceso=?";
 
 		Integer count = jdbcTemplate.queryForObject(
 				sql,
