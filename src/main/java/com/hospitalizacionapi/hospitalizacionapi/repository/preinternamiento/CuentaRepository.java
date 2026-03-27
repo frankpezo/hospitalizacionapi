@@ -16,13 +16,11 @@ public interface CuentaRepository extends JpaRepository<CuentaEntity, String> {
 	@Query(value = "SELECT id_ctacte FROM cred_ctacte WHERE REPLACE(nro_ctacte, '-', '') = REPLACE(:numeroCuenta, '-', '')", nativeQuery = true)
 	List<String> findIdByNumeroCuenta(@Param("numeroCuenta") String numeroCuenta);
 
-	// Buscar por apellidos y nombres
-	// ERROR: La tabla datos_personales no tiene id_ctacte. Debes ajustar la
-	// consulta para buscar en la tabla/vista correcta que relacione paciente con
-	// cuenta.
-	// Ejemplo: Si existe una tabla intermedia, usa esa. Si no, este método no
-	// funcionará.
-	// List<String> findIdByDatosPaciente(...);
+	// Buscar id_ctacte por apellidos y nombres del paciente (JOIN entre cred_ctacte
+	// y datos_personales)
+	@Query(value = "SELECT c.id_ctacte FROM cred_ctacte c JOIN datos_personales d ON c.id_personal = d.id_personal WHERE UPPER(d.apepat) LIKE UPPER(:apPaterno || '%') AND UPPER(d.apemat) LIKE UPPER(:apMaterno || '%') AND UPPER(d.nombre) LIKE UPPER('%' || :nombres || '%')", nativeQuery = true)
+	List<String> findIdByDatosPaciente(@Param("apPaterno") String apPaterno, @Param("apMaterno") String apMaterno,
+			@Param("nombres") String nombres);
 
 	// Traer detalle de la cuenta
 	@Query(value = "SELECT nro_ctacte, nom_paciente, nom_titular, nom_compania, nom_empresa, nom_plan, nom_tipo_ate, codggss2(id_personal) AS codggss, limite, consumo, fecha_ini FROM ctacte_view WHERE id_ctacte = :idCtacte", nativeQuery = true)

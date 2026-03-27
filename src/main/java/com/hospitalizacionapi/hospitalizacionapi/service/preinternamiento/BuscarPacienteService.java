@@ -23,6 +23,14 @@ public class BuscarPacienteService {
 			if (ids != null && !ids.isEmpty()) {
 				idCtacte = ids.get(0); // Toma el primer resultado
 			}
+		} else if ("PACIENTE".equalsIgnoreCase(request.getModo())) {
+			var ids = cuentaRepository.findIdByDatosPaciente(
+					request.getApepat(),
+					request.getApemat(),
+					request.getNombres());
+			if (ids != null && !ids.isEmpty()) {
+				idCtacte = ids.get(0); // Toma el primer resultado
+			}
 		}
 
 		DetalleCuentaResponse response = new DetalleCuentaResponse();
