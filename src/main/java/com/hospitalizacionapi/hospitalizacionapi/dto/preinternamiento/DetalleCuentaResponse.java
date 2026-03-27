@@ -1,10 +1,14 @@
 package com.hospitalizacionapi.hospitalizacionapi.dto.preinternamiento;
 
+import java.util.List;
+
+import com.hospitalizacionapi.hospitalizacionapi.dto.PacienteResumenDto;
 
 public class DetalleCuentaResponse {
 	private String estado; //success o error
 	private String mensaje;
 	private DetalleCuenta detalle;
+	private List<PacienteResumenDto> pacientes; 
 	
 	//Getters y Setters
 	public String getEstado() {return estado; }
@@ -15,6 +19,9 @@ public class DetalleCuentaResponse {
     
     public DetalleCuenta getDetalle() {return detalle; }
     public void setDetalle(DetalleCuenta detalle) {this.detalle = detalle; }
+    
+    public List<PacienteResumenDto> getPacientes(){return pacientes; }
+    public void setPacientes(List<PacienteResumenDto> pacientes) {this.pacientes = pacientes; }
 	
 	//class Interna
 	public static class DetalleCuenta{

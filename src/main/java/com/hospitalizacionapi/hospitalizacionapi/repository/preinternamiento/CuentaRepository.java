@@ -25,4 +25,10 @@ public interface CuentaRepository extends JpaRepository<CuentaEntity, String> {
 	// Traer detalle de la cuenta
 	@Query(value = "SELECT nro_ctacte, nom_paciente, nom_titular, nom_compania, nom_empresa, nom_plan, nom_tipo_ate, codggss2(id_personal) AS codggss, limite, consumo, fecha_ini FROM ctacte_view WHERE id_ctacte = :idCtacte", nativeQuery = true)
 	List<DetalleCuentaProjection> findDetalleByIdCtacte(@Param("idCtacte") String idCtacte);
+	
+	
+	// listar pacientes cuando se busca por modo PACIENTE
+	@Query(value = "SELECT d.id_personal, d.apepat || ' ' || d.apemat || ' ' || d.nombre AS nombreCompleto FROM datos_personales d WHERE (:apPaterno IS NULL OR UPPER(d.apepat) LIKE UPPER(:apPaterno || '%')) AND (:apMaterno IS NULL OR UPPER(d.apemat) LIKE UPPER(:apMaterno || '%')) AND (:nombres IS NULL OR UPPER(d.nombre) LIKE UPPER('%' || :nombres || '%'))", nativeQuery = true)
+	List<Object[]> buscarPacientesPorCampos(@Param("apPaterno") String apPaterno, @Param("apMaterno") String apMaterno, @Param("nombres") String nombres);
+	
 }
