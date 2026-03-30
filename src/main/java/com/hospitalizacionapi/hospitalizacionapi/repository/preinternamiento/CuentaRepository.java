@@ -28,7 +28,14 @@ public interface CuentaRepository extends JpaRepository<CuentaEntity, String> {
 	
 	
 	// listar pacientes cuando se busca por modo PACIENTE
-	@Query(value = "SELECT d.id_personal, d.apepat || ' ' || d.apemat || ' ' || d.nombre AS nombreCompleto FROM datos_personales d WHERE (:apPaterno IS NULL OR UPPER(d.apepat) LIKE UPPER(:apPaterno || '%')) AND (:apMaterno IS NULL OR UPPER(d.apemat) LIKE UPPER(:apMaterno || '%')) AND (:nombres IS NULL OR UPPER(d.nombre) LIKE UPPER('%' || :nombres || '%'))", nativeQuery = true)
-	List<Object[]> buscarPacientesPorCampos(@Param("apPaterno") String apPaterno, @Param("apMaterno") String apMaterno, @Param("nombres") String nombres);
-	
+	@Query(value = "SELECT d.id_personal, d.apepat || ' ' || d.apemat || ' ' || d.nombre AS nombreCompleto, d.apepat, d.apemat, d.nombre " +
+	        "FROM datos_personales d " +
+	        "WHERE (:apPaterno IS NULL OR UPPER(d.apepat) LIKE UPPER(:apPaterno || '%')) " +
+	        "AND (:apMaterno IS NULL OR UPPER(d.apemat) LIKE UPPER(:apMaterno || '%')) " +
+	        "AND (:nombres IS NULL OR UPPER(d.nombre) LIKE UPPER('%' || :nombres || '%'))", nativeQuery = true)
+	List<Object[]> buscarPacientesPorCampos(
+	    @Param("apPaterno") String apPaterno,
+	    @Param("apMaterno") String apMaterno,
+	    @Param("nombres") String nombres
+	);
 }

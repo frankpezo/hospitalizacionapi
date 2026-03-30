@@ -48,6 +48,9 @@ public class BuscarPacienteService {
 	                    PacienteResumenDto dto = new PacienteResumenDto();
 	                    dto.setIdPersonal(row[0].toString());
 	                    dto.setNombreCompleto(row[1].toString());
+	                    dto.setApepat(row[2] != null ? row[2].toString() : "");
+	                    dto.setApemat(row[3] != null ? row[3].toString() : "");
+	                    dto.setNombres(row[4] != null ? row[4].toString() : "");
 	                    lista.add(dto);
 	                }
 	                response.setEstado("success");
