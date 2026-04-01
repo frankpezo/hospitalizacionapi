@@ -12,6 +12,28 @@ public class CuentaEntity {
     @Column(name = "ID_CTACTE")
     private String idCtaCte;
 
+    @Column(name="titular")
+    private String titular; 
+    
+    @Column(name="paquete")
+    private String paquete; 
+    
+    @Column(name="id_liq_user")
+    private String idLiqUser;
+    
+    
+    
+    
+    public CuentaEntity() {}
+    public CuentaEntity(String idCtacte, String titular, String paquete, String idLiqUser) {
+    	  this.idCtaCte = idCtacte;
+    	  this.titular = titular;
+    	  this.paquete = paquete;
+    	  this.idLiqUser = idLiqUser; 
+    }
+    
+    
+    //Getters y setters
     public String getIdCtaCte() {
         return idCtaCte;
     }
@@ -19,5 +41,13 @@ public class CuentaEntity {
     public void setIdCtaCte(String idCtaCte) {
         this.idCtaCte = idCtaCte;
     }
+    
+    public String getTitular() {return titular; }
+    public void setTitular(String titular) {this.titular = titular; }
+    
+    public String getPaquete() {return paquete; }
+    public void setPaquete(String paquete) {this.paquete = paquete; }
 
+    public String getIdLiqUser() {return idLiqUser; }
+    public void setIdLiqUser(String idLiqUser) {this.idLiqUser = idLiqUser; }
 }

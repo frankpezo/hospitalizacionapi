@@ -1,6 +1,6 @@
 package com.hospitalizacionapi.hospitalizacionapi.dto.preinternamiento;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 public class HospitalizacionInternamientoDto {
 	   private String idInt;
@@ -12,14 +12,14 @@ public class HospitalizacionInternamientoDto {
 	   private String idPersonalUser;
 	   private String sucursal; 
 	   private String paquete;
-	   private LocalDate fechaPre;
+	   private LocalDateTime fechaPre;
 	   private String userPre;
 	   
 	  
 	   public HospitalizacionInternamientoDto() {}
 	   public HospitalizacionInternamientoDto(
 			   String idInt, String idCtacte, String idMedico, String idEspecialidad, String tipoInt, String estado, 
-			   String idPersonalUser, String sucursal, String paquete, LocalDate fechaPre, String userPre) {
+			   String idPersonalUser, String sucursal, String paquete, LocalDateTime fechaPre, String userPre) {
 	   
 		   		this.idInt = idInt;
 		   		this.idCtacte = idCtacte;
@@ -64,8 +64,8 @@ public class HospitalizacionInternamientoDto {
 	    public String getPaquete() {return paquete; }
 	    public void setPaquete(String paquete) {this.paquete = paquete; }
 	    
-	    public LocalDate getFechaPre() {return fechaPre; }
-	    public void setFechaPre(LocalDate fechaPre) {this.fechaPre = fechaPre; }
+	    public LocalDateTime getFechaPre() {return fechaPre; }
+	    public void setFechaPre(LocalDateTime fechaPre) {this.fechaPre = fechaPre; }
 	    
 	    public String getUserPre() {return userPre; }
 	    public void setUserPre(String userPre) {this.userPre = userPre;}
