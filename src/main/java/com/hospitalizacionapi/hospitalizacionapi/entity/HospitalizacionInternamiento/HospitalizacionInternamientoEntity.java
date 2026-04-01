@@ -1,6 +1,6 @@
 package com.hospitalizacionapi.hospitalizacionapi.entity.HospitalizacionInternamiento;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -39,7 +39,7 @@ public class HospitalizacionInternamientoEntity {
     private String paquete; 
     
     @Column(name="fecha_pre")
-    private LocalDate fechaPre; 
+    private LocalDateTime fechaPre; 
     
     @Column(name="user_pre")
     private String userPre;
@@ -48,7 +48,7 @@ public class HospitalizacionInternamientoEntity {
     public HospitalizacionInternamientoEntity() {}
     public HospitalizacionInternamientoEntity(
     		String idInt, String idCtacte, String idMedico, String idEspecialidad, String tipoInt, String estado, String idPersonalUser,
-    		String sucursal, String paquete, LocalDate fechaPre, String userPre
+    		String sucursal, String paquete, LocalDateTime fechaPre, String userPre
     		) {
     			this.idInt = idInt;
     			this.idCtacte = idCtacte; 
@@ -92,8 +92,8 @@ public class HospitalizacionInternamientoEntity {
     public String getPaquete() {return paquete; }
     public void setPaquete(String paquete) {this.paquete = paquete; }
     
-    public LocalDate getFechaPre() {return fechaPre; }
-    public void setFechaPre(LocalDate fechaPre) {this.fechaPre = fechaPre; }
+    public LocalDateTime getFechaPre() {return fechaPre; }
+    public void setFechaPre(LocalDateTime fechaPre) {this.fechaPre = fechaPre; }
     
     public String getUserPre() {return userPre; }
     public void setUserPre(String userPre) {this.userPre = userPre;}
