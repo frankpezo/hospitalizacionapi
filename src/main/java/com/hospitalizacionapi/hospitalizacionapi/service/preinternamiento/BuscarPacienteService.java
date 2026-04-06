@@ -22,55 +22,58 @@ public class BuscarPacienteService {
 	public DetalleCuentaResponse buscar(BuscarPacienteRequest request) {
 		String idCtacte = null;
 		DetalleCuentaResponse response = new DetalleCuentaResponse();
-		
+
 		if ("CUENTA".equalsIgnoreCase(request.getModo())) {
 			var ids = cuentaRepository.findIdByNumeroCuenta(request.getNumeroCuenta());
 			if (ids != null && !ids.isEmpty()) {
 				idCtacte = ids.get(0); // Toma el primer resultado
 			}
 		} else if ("PACIENTE".equalsIgnoreCase(request.getModo())) {
-			  // Filtrado flexible: si el campo viene vacío, pásalo como null
-            String apPaterno = (request.getApepat() == null || request.getApepat().isBlank()) ? null : request.getApepat();
-            String apMaterno = (request.getApemat() == null || request.getApemat().isBlank()) ? null : request.getApemat();
-            String nombres = (request.getNombres() == null || request.getNombres().isBlank()) ? null : request.getNombres();
-            
+			// Filtrado flexible: si el campo viene vacío, pásalo como null
+			String apPaterno = (request.getApepat() == null || request.getApepat().isBlank()) ? null
+					: request.getApepat();
+			String apMaterno = (request.getApemat() == null || request.getApemat().isBlank()) ? null
+					: request.getApemat();
+			String nombres = (request.getNombres() == null || request.getNombres().isBlank()) ? null
+					: request.getNombres();
 
-	        var pacientes = cuentaRepository.buscarPacientesPorCampos(apPaterno, apMaterno, nombres);
-	        
-	            if (pacientes == null || pacientes.isEmpty()) {
-	                response.setEstado("error");
-	                response.setMensaje("No se encontraron pacientes.");
-	                return response;
-	            }
-	            if (pacientes.size() > 1) {
-	                List<PacienteResumenDto> lista = new ArrayList<>();
-	                for (Object[] row : pacientes) {
-	                    PacienteResumenDto dto = new PacienteResumenDto();
-	                    dto.setIdPersonal(row[0].toString());
-	                    dto.setNombreCompleto(row[1].toString());
-	                    dto.setApepat(row[2] != null ? row[2].toString() : "");
-	                    dto.setApemat(row[3] != null ? row[3].toString() : "");
-	                    dto.setNombres(row[4] != null ? row[4].toString() : "");
-	                    lista.add(dto);
-	                }
-	                response.setEstado("success");
-	                response.setPacientes(lista);
-	                return response;
-	            }
-	            // Si hay solo uno, busca el detalle de la cuenta como ya tienes
-	         // Si hay solo uno, busca el detalle de la cuenta
-	            var ids = cuentaRepository.findIdByDatosPaciente(apPaterno, apMaterno, nombres);
-	            if (ids != null && !ids.isEmpty()) {
-	                idCtacte = ids.get(0);
-	            }
-	        }
+			var pacientes = cuentaRepository.buscarPacientesPorCampos(apPaterno, apMaterno, nombres);
 
-		//DetalleCuentaResponse response = new DetalleCuentaResponse();
+			if (pacientes == null || pacientes.isEmpty()) {
+				response.setEstado("error");
+				response.setMensaje("No se encontraron pacientes.");
+				return response;
+			}
+			if (pacientes.size() > 1) {
+				List<PacienteResumenDto> lista = new ArrayList<>();
+				for (Object[] row : pacientes) {
+					PacienteResumenDto dto = new PacienteResumenDto();
+					dto.setIdPersonal(row[0].toString());
+					dto.setNombreCompleto(row[1].toString());
+					dto.setApepat(row[2] != null ? row[2].toString() : "");
+					dto.setApemat(row[3] != null ? row[3].toString() : "");
+					dto.setNombres(row[4] != null ? row[4].toString() : "");
+					lista.add(dto);
+				}
+				response.setEstado("success");
+				response.setPacientes(lista);
+				return response;
+			}
+			// Si hay solo uno, busca el detalle de la cuenta como ya tienes
+			// Si hay solo uno, busca el detalle de la cuenta
+			var ids = cuentaRepository.findIdByDatosPaciente(apPaterno, apMaterno, nombres);
+			if (ids != null && !ids.isEmpty()) {
+				idCtacte = ids.get(0);
+			}
+		}
+
+		// DetalleCuentaResponse response = new DetalleCuentaResponse();
 		if (idCtacte != null) {
 			var detalles = cuentaRepository.findDetalleByIdCtacte(idCtacte);
 			if (detalles != null && !detalles.isEmpty()) {
 				DetalleCuentaProjection detalle = detalles.get(0); // Toma el primer resultado
 				DetalleCuenta dto = new DetalleCuenta();
+				dto.setIdCtacte(idCtacte);
 				dto.setNumeroCuenta(detalle.getNro_ctacte());
 				dto.setPaciente(detalle.getNom_paciente());
 				dto.setTitular(detalle.getNom_titular());
