@@ -21,7 +21,7 @@ public class HospitalizacionInternamientoController {
 	@Autowired
 	private HospitalizacionInternamientoService service;
 
-	@PostMapping("/registarhopsint")
+	@PostMapping("/registerhopsint")
 	public ResponseEntity<Map<String, Object>> registarHospiInternamiento(
 			@RequestBody HospitalizacionInternamientoDto dto,
 			HttpSession session) {
