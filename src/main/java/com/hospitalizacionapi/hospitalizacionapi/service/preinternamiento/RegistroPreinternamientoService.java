@@ -6,6 +6,8 @@ import org.springframework.transaction.annotation.Transactional;
 import com.hospitalizacionapi.hospitalizacionapi.dto.preinternamiento.HospitalizacionInternoResponsableDto;
 import com.hospitalizacionapi.hospitalizacionapi.dto.preinternamiento.RegistroPreinternamientoRequestDto;
 import com.hospitalizacionapi.hospitalizacionapi.entity.HospitalizacionInternamiento.HospitalizacionInternamientoEntity;
+import com.hospitalizacionapi.hospitalizacionapi.entity.cred_ctacte.CuentaEntity;
+import com.hospitalizacionapi.hospitalizacionapi.repository.preinternamiento.CuentaRepository;
 
 import jakarta.servlet.http.HttpSession;
 
@@ -14,12 +16,15 @@ public class RegistroPreinternamientoService {
 
     private final HospitalizacionInternamientoService internamientoService;
     private final HospitalizacionInternoResponsableService responsableService;
+    private final CuentaRepository cuentaRepository;
 
     public RegistroPreinternamientoService(
             HospitalizacionInternamientoService internamientoService,
-            HospitalizacionInternoResponsableService responsableService) {
+            HospitalizacionInternoResponsableService responsableService,
+            CuentaRepository cuentaRepository) {
         this.internamientoService = internamientoService;
         this.responsableService = responsableService;
+        this.cuentaRepository = cuentaRepository;
     }
 
     @Transactional
@@ -27,6 +32,25 @@ public class RegistroPreinternamientoService {
         if (request == null || request.getInternamiento() == null || request.getResponsable() == null) {
             throw new IllegalArgumentException("Debe enviar internamiento y responsable");
         }
+
+        String idCtacte = request.getInternamiento().getIdCtacte();
+        if (idCtacte == null || idCtacte.isBlank()) {
+            throw new IllegalArgumentException("Debe enviar idCtacte");
+        }
+
+        if (request.getIdLiqUser() == null || request.getIdLiqUser().isBlank()) {
+            throw new IllegalArgumentException("Debe enviar idLiqUser");
+        }
+
+        CuentaEntity cuenta = cuentaRepository.findById(idCtacte)
+                .orElseThrow(() -> new IllegalArgumentException("No existe la cuenta con id_ctacte: " + idCtacte));
+
+        // Replica el flujo legado: actualizar cred_ctacte antes del registro de
+        // internamiento
+        cuenta.setTitular(request.getResponsable().getNombre());
+        cuenta.setPaquete(request.getInternamiento().getPaquete());
+        cuenta.setIdLiqUser(request.getIdLiqUser());
+        cuentaRepository.save(cuenta);
 
         HospitalizacionInternamientoEntity internamientoGuardado = internamientoService
                 .guardar(request.getInternamiento(), session);

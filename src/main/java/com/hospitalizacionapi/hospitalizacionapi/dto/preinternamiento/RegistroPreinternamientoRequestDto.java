@@ -3,6 +3,7 @@ package com.hospitalizacionapi.hospitalizacionapi.dto.preinternamiento;
 public class RegistroPreinternamientoRequestDto {
     private HospitalizacionInternamientoDto internamiento;
     private HospitalizacionInternoResponsableDto responsable;
+    private String idLiqUser;
 
     public RegistroPreinternamientoRequestDto() {
     }
@@ -21,5 +22,13 @@ public class RegistroPreinternamientoRequestDto {
 
     public void setResponsable(HospitalizacionInternoResponsableDto responsable) {
         this.responsable = responsable;
+    }
+
+    public String getIdLiqUser() {
+        return idLiqUser;
+    }
+
+    public void setIdLiqUser(String idLiqUser) {
+        this.idLiqUser = idLiqUser;
     }
 }
