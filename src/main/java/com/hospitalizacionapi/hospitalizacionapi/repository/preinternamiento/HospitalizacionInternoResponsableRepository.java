@@ -1,0 +1,9 @@
+package com.hospitalizacionapi.hospitalizacionapi.repository.preinternamiento;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.hospitalizacionapi.hospitalizacionapi.entity.HospitalizacionInternoResponsable.HospitalizacionInternoResponsable;
+
+public interface HospitalizacionInternoResponsableRepository extends JpaRepository<HospitalizacionInternoResponsable, String>{
+
+}
