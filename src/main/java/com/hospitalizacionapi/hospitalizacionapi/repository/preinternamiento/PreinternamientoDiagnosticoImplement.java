@@ -1,0 +1,8 @@
+package com.hospitalizacionapi.hospitalizacionapi.repository.preinternamiento;
+
+import com.hospitalizacionapi.hospitalizacionapi.dto.preinternamiento.preinternamientoDiagnosticoDto;
+import com.hospitalizacionapi.hospitalizacionapi.entity.preinternamientodiagnostico.PreinternamientoDiagnosticoEntity;
+
+public interface PreinternamientoDiagnosticoImplement {
+	PreinternamientoDiagnosticoEntity guardarDiagnostico(preinternamientoDiagnosticoDto dto);
+}
