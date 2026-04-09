@@ -18,6 +18,7 @@ import jakarta.servlet.http.HttpSession;
 @RequestMapping("/api")
 public class RegistroPreinternamientoController {
 
+	
     private final RegistroPreinternamientoService registroPreinternamientoService;
 
     public RegistroPreinternamientoController(RegistroPreinternamientoService registroPreinternamientoService) {
