@@ -1,8 +1,13 @@
 package com.hospitalizacionapi.hospitalizacionapi.repository.preinternamiento;
 
+import java.util.List;
+
+import com.hospitalizacionapi.hospitalizacionapi.dto.preinternamiento.VerPreinternamientoDiagnosticoProjection;
 import com.hospitalizacionapi.hospitalizacionapi.dto.preinternamiento.preinternamientoDiagnosticoDto;
 import com.hospitalizacionapi.hospitalizacionapi.entity.preinternamientodiagnostico.PreinternamientoDiagnosticoEntity;
 
 public interface PreinternamientoDiagnosticoImplement {
 	PreinternamientoDiagnosticoEntity guardarDiagnostico(preinternamientoDiagnosticoDto dto);
+	
+	List<VerPreinternamientoDiagnosticoProjection> verPreinternamientoDiagnostico(String idInt);
 }
