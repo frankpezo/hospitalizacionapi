@@ -5,6 +5,8 @@ import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -57,5 +59,35 @@ public class PreinternamientoDiagnosticoController {
 	        }
 	    }
 	
+	    @GetMapping("/verpreintodiagnostico/{idInt}")
+	    public ResponseEntity<Map<String, Object>> verPreinternamientoDiagnostico(
+	            @PathVariable String idInt) {
+
+	        Map<String, Object> response = new HashMap<>();
+
+	        try {
+	            if (idInt == null || idInt.isBlank()) {
+	                throw new IllegalArgumentException("Debe enviar idInt");
+	            }
+
+	            var lista = service.verPreinternamientoDiagnostico(idInt);
+
+	            response.put("estado", "success");
+	            response.put("total", lista.size());
+	            response.put("diagnosticos", lista);
+
+	            return ResponseEntity.ok(response);
+
+	        } catch (IllegalArgumentException e) {
+	            response.put("estado", "error");
+	            response.put("mensaje", e.getMessage());
+	            return ResponseEntity.badRequest().body(response);
+
+	        } catch (Exception e) {
+	            response.put("estado", "error");
+	            response.put("mensaje", "Error al obtener diagnósticos: " + e.getMessage());
+	            return ResponseEntity.status(500).body(response);
+	        }
+	    }
 	
 }

@@ -1,7 +1,10 @@
 package com.hospitalizacionapi.hospitalizacionapi.service.preinternamiento;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 
+import com.hospitalizacionapi.hospitalizacionapi.dto.preinternamiento.VerPreinternamientoDiagnosticoProjection;
 import com.hospitalizacionapi.hospitalizacionapi.dto.preinternamiento.preinternamientoDiagnosticoDto;
 import com.hospitalizacionapi.hospitalizacionapi.entity.preinternamientodiagnostico.PreinternamientoDiagnosticoEntity;
 import com.hospitalizacionapi.hospitalizacionapi.repository.preinternamiento.PreinternamientoDiagnosticoImplement;
@@ -18,6 +21,7 @@ public class PreinternamientoDiagnosticoService implements PreinternamientoDiagn
 	}
 	
 	
+	//Registro de form diagnóstico 
 	@Override
     @Transactional
 	public PreinternamientoDiagnosticoEntity guardarDiagnostico(preinternamientoDiagnosticoDto dto) {
@@ -43,5 +47,16 @@ public class PreinternamientoDiagnosticoService implements PreinternamientoDiagn
 	     
 	     return repository.save(entity);
 	}
+	
+	
+	//Visualización de los diágnostico registrados
+		public List<VerPreinternamientoDiagnosticoProjection> verPreinternamientoDiagnostico(String idInt){
+			 if (idInt == null || idInt.isBlank()) {
+		            throw new IllegalArgumentException("Debe enviar idInt");
+		        }
+			 
+			 return repository.verPreinternamientoDiagnostico(idInt);
+		}
+	
 	
 }
