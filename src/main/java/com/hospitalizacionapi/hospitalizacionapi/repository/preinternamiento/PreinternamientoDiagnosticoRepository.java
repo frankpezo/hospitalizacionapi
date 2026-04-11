@@ -3,11 +3,14 @@ package com.hospitalizacionapi.hospitalizacionapi.repository.preinternamiento;
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import com.hospitalizacionapi.hospitalizacionapi.dto.preinternamiento.VerPreinternamientoDiagnosticoProjection;
 import com.hospitalizacionapi.hospitalizacionapi.entity.preinternamientodiagnostico.PreinternamientoDiagnosticoEntity;
+
+import jakarta.transaction.Transactional;
 
 public interface PreinternamientoDiagnosticoRepository extends JpaRepository<PreinternamientoDiagnosticoEntity, String> {
 	  @Query(value = """
@@ -26,4 +29,15 @@ public interface PreinternamientoDiagnosticoRepository extends JpaRepository<Pre
 		        """, nativeQuery = true)
 	  
 	List<VerPreinternamientoDiagnosticoProjection> verPreinternamientoDiagnostico(@Param("idInt") String idInt);
+	  
+	  
+	//Cuando se da click el botón FINALIZAR PREINTERNAMIENTO
+	  @Modifying
+	  @Transactional
+	  @Query(value = """
+	      update pac_diag
+	         set estado = '0'
+	       where id_int = :idInt
+	      """, nativeQuery = true)
+	  int finalizarPacDiag(@Param("idInt") String idInt);
 }

@@ -3,12 +3,15 @@ package com.hospitalizacionapi.hospitalizacionapi.repository.preinternamiento;
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import com.hospitalizacionapi.hospitalizacionapi.dto.preinternamiento.DetalleCuentaProjection;
 import com.hospitalizacionapi.hospitalizacionapi.entity.cred_ctacte.CuentaEntity;
+
+import jakarta.transaction.Transactional;
 
 @Repository
 public interface CuentaRepository extends JpaRepository<CuentaEntity, String> {
@@ -38,4 +41,15 @@ public interface CuentaRepository extends JpaRepository<CuentaEntity, String> {
 	    @Param("apMaterno") String apMaterno,
 	    @Param("nombres") String nombres
 	);
+	
+	
+	//Para cuando se da click al botón FINALIZAR PRE INTERNAMIENTO
+	@Modifying
+	@Transactional
+	@Query(value = """
+	    update cred_ctacte
+	       set estado = '0'
+	     where id_ctacte = :idCtacte
+	    """, nativeQuery = true)
+	int finalizarCuenta(@Param("idCtacte") String idCtacte);
 }

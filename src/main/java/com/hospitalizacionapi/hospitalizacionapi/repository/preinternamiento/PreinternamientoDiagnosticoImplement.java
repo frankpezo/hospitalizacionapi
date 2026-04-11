@@ -10,4 +10,7 @@ public interface PreinternamientoDiagnosticoImplement {
 	PreinternamientoDiagnosticoEntity guardarDiagnostico(preinternamientoDiagnosticoDto dto);
 	
 	List<VerPreinternamientoDiagnosticoProjection> verPreinternamientoDiagnostico(String idInt);
+	
+	//Para cuando se da click al botón FINALIZAR PRE INTERNAMIENTO
+	boolean finalizarPreinternamiento(String idInt, String idCtacte);
 }
