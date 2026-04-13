@@ -22,4 +22,8 @@ public interface DetalleCuentaProjection {
     String getConsumo();
 
     java.time.LocalDateTime getFecha_ini();
+    
+    //Para la búsqueda de cuenta hospitalizadas con registro de preinternamiento
+    String getId_int_activo();
+    String getId_liq_user();
 }
