@@ -57,6 +57,16 @@ public class DetalleCuentaResponse {
 		private String limite;
 		private String consumoActual;
 		private String fechaInicio;
+		private String idIntActivo;
+		private String idLiqUser;
+		private String idMedico;
+		private String idEspecialidad;
+		private String tipoInt;
+		private String sucursal;
+		private String paquetePreinternamiento;
+		private String responsableNombre;
+		private String responsableDirec;
+		private String responsableFono;
 
 		// Getters y Setters
 		public String getIdCtacte() {
@@ -153,6 +163,86 @@ public class DetalleCuentaResponse {
 
 		public void setFechaInicio(String fechaInicio) {
 			this.fechaInicio = fechaInicio;
+		}
+
+		public String getIdIntActivo() {
+			return idIntActivo;
+		}
+
+		public void setIdIntActivo(String idIntActivo) {
+			this.idIntActivo = idIntActivo;
+		}
+
+		public String getIdLiqUser() {
+			return idLiqUser;
+		}
+
+		public void setIdLiqUser(String idLiqUser) {
+			this.idLiqUser = idLiqUser;
+		}
+
+		public String getIdMedico() {
+			return idMedico;
+		}
+
+		public void setIdMedico(String idMedico) {
+			this.idMedico = idMedico;
+		}
+
+		public String getIdEspecialidad() {
+			return idEspecialidad;
+		}
+
+		public void setIdEspecialidad(String idEspecialidad) {
+			this.idEspecialidad = idEspecialidad;
+		}
+
+		public String getTipoInt() {
+			return tipoInt;
+		}
+
+		public void setTipoInt(String tipoInt) {
+			this.tipoInt = tipoInt;
+		}
+
+		public String getSucursal() {
+			return sucursal;
+		}
+
+		public void setSucursal(String sucursal) {
+			this.sucursal = sucursal;
+		}
+
+		public String getPaquetePreinternamiento() {
+			return paquetePreinternamiento;
+		}
+
+		public void setPaquetePreinternamiento(String paquetePreinternamiento) {
+			this.paquetePreinternamiento = paquetePreinternamiento;
+		}
+
+		public String getResponsableNombre() {
+			return responsableNombre;
+		}
+
+		public void setResponsableNombre(String responsableNombre) {
+			this.responsableNombre = responsableNombre;
+		}
+
+		public String getResponsableDirec() {
+			return responsableDirec;
+		}
+
+		public void setResponsableDirec(String responsableDirec) {
+			this.responsableDirec = responsableDirec;
+		}
+
+		public String getResponsableFono() {
+			return responsableFono;
+		}
+
+		public void setResponsableFono(String responsableFono) {
+			this.responsableFono = responsableFono;
 		}
 	}
 }

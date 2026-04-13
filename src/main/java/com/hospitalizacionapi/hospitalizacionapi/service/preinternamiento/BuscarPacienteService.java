@@ -8,6 +8,7 @@ import com.hospitalizacionapi.hospitalizacionapi.dto.preinternamiento.BuscarPaci
 import com.hospitalizacionapi.hospitalizacionapi.dto.preinternamiento.DetalleCuentaProjection;
 import com.hospitalizacionapi.hospitalizacionapi.dto.preinternamiento.DetalleCuentaResponse;
 import com.hospitalizacionapi.hospitalizacionapi.dto.preinternamiento.DetalleCuentaResponse.DetalleCuenta;
+import com.hospitalizacionapi.hospitalizacionapi.dto.preinternamiento.PreinternamientoDetalleResponse;
 import com.hospitalizacionapi.hospitalizacionapi.repository.preinternamiento.CuentaRepository;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -18,6 +19,9 @@ import java.util.List;
 public class BuscarPacienteService {
 	@Autowired
 	private CuentaRepository cuentaRepository;
+
+	@Autowired
+	private PreInternamientoDetalleService preInternamientoDetalleService;
 
 	public DetalleCuentaResponse buscar(BuscarPacienteRequest request) {
 		String idCtacte = null;
@@ -89,6 +93,28 @@ public class BuscarPacienteService {
 						? fechaIni.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"))
 						: null;
 				dto.setFechaInicio(fechaIniStr);
+
+				dto.setIdIntActivo(detalle.getId_int_activo());
+				dto.setIdLiqUser(detalle.getId_liq_user());
+
+				String idIntActivo = detalle.getId_int_activo();
+				if (idIntActivo != null && !idIntActivo.isBlank()) {
+					try {
+						PreinternamientoDetalleResponse pre = preInternamientoDetalleService
+								.obtenerPorIdInt(idIntActivo);
+						dto.setIdMedico(pre.getIdMedico());
+						dto.setIdEspecialidad(pre.getIdEspecialidad());
+						dto.setTipoInt(pre.getTipoInt());
+						dto.setSucursal(pre.getSucursal());
+						dto.setPaquetePreinternamiento(pre.getPaquete());
+						dto.setResponsableNombre(pre.getResponsableNombre());
+						dto.setResponsableDirec(pre.getResponsableDirec());
+						dto.setResponsableFono(pre.getResponsableFono());
+					} catch (Exception ignored) {
+						// Si el detalle del preinternamiento falla, igual devolvemos detalle de cuenta.
+					}
+				}
+
 				response.setEstado("success");
 				response.setDetalle(dto);
 				return response;

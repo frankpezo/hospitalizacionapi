@@ -23,11 +23,18 @@ public class PreInternamientoDetalleService {
 		
 		PreinternamientoDetalleResponse dto = new PreinternamientoDetalleResponse();
 		dto.setIdInt(row.getId_int());
-		dto.setIdCtacte(row.getId_ctacte());
-		dto.setIdMedico(row.getId_medico());
-		dto.setMedico(row.getMedico());
-		dto.setEspecialidad(row.getEsp());
-		dto.setFechaPre(row.getFecha_pre());
+        dto.setIdCtacte(row.getId_ctacte());
+        dto.setIdMedico(row.getId_medico());
+        dto.setIdEspecialidad(row.getId_especialidad());
+        dto.setTipoInt(row.getTipo_int());
+        dto.setSucursal(row.getSucursal());
+        dto.setPaquete(row.getPaquete());
+        dto.setMedico(row.getMedico());
+        dto.setEspecialidad(row.getEsp());
+        dto.setFechaPre(row.getFecha_pre());
+        dto.setResponsableNombre(row.getResp_nombre());
+        dto.setResponsableDirec(row.getResp_direc());
+        dto.setResponsableFono(row.getResp_fono());
 		
 		return dto; 
 	}
