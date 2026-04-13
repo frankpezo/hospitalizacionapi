@@ -26,30 +26,75 @@ public interface CuentaRepository extends JpaRepository<CuentaEntity, String> {
 			@Param("nombres") String nombres);
 
 	// Traer detalle de la cuenta
-	@Query(value = "SELECT nro_ctacte, nom_paciente, nom_titular, nom_compania, nom_empresa, nom_plan, nom_tipo_ate, codggss2(id_personal) AS codggss, limite, consumo, fecha_ini FROM ctacte_view WHERE id_ctacte = :idCtacte", nativeQuery = true)
+	@Query(value = """
+			SELECT
+			    v.nro_ctacte,
+			    v.nom_paciente,
+			    v.nom_titular,
+			    v.nom_compania,
+			    v.nom_empresa,
+			    v.nom_plan,
+			    v.nom_tipo_ate,
+			    codggss2(v.id_personal) AS codggss,
+			    v.limite,
+			    v.consumo,
+			    v.fecha_ini,
+			    (SELECT c.id_liq_user
+			       FROM cred_ctacte c
+			      WHERE c.id_ctacte = v.id_ctacte) AS id_liq_user,
+			    (
+			        SELECT nvl(
+			            (
+			                SELECT x.id_int
+			                FROM (
+			                    SELECT hi.id_int
+			                      FROM hosp_int hi
+			                     WHERE hi.id_ctacte = v.id_ctacte
+			                       AND nvl(hi.estado, 'T') <> '0'
+			                     ORDER BY hi.fecha_pre DESC
+			                ) x
+			                WHERE rownum = 1
+			            ),
+			            (
+			                SELECT y.id_int
+			                FROM (
+			                    SELECT hi2.id_int
+			                      FROM hosp_int hi2
+			                     WHERE hi2.id_ctacte = v.id_ctacte
+			                     ORDER BY hi2.fecha_pre DESC
+			                ) y
+			                WHERE rownum = 1
+			            )
+			        )
+			        FROM dual
+			    ) AS id_int_activo
+			FROM ctacte_view v
+			WHERE v.id_ctacte = :idCtacte
+			""", nativeQuery = true)
 	List<DetalleCuentaProjection> findDetalleByIdCtacte(@Param("idCtacte") String idCtacte);
-	
-	
+
 	// listar pacientes cuando se busca por modo PACIENTE
-	@Query(value = "SELECT d.id_personal, d.apepat || ' ' || d.apemat || ' ' || d.nombre AS nombreCompleto, d.apepat, d.apemat, d.nombre " +
-	        "FROM datos_personales d " +
-	        "WHERE (:apPaterno IS NULL OR UPPER(d.apepat) LIKE UPPER(:apPaterno || '%')) " +
-	        "AND (:apMaterno IS NULL OR UPPER(d.apemat) LIKE UPPER(:apMaterno || '%')) " +
-	        "AND (:nombres IS NULL OR UPPER(d.nombre) LIKE UPPER('%' || :nombres || '%'))", nativeQuery = true)
+	@Query(value = "SELECT d.id_personal, d.apepat || ' ' || d.apemat || ' ' || d.nombre AS nombreCompleto, d.apepat, d.apemat, d.nombre "
+			+
+			"FROM datos_personales d " +
+			"WHERE (:apPaterno IS NULL OR UPPER(d.apepat) LIKE UPPER(:apPaterno || '%')) " +
+			"AND (:apMaterno IS NULL OR UPPER(d.apemat) LIKE UPPER(:apMaterno || '%')) " +
+			"AND (:nombres IS NULL OR UPPER(d.nombre) LIKE UPPER('%' || :nombres || '%'))", nativeQuery = true)
 	List<Object[]> buscarPacientesPorCampos(
-	    @Param("apPaterno") String apPaterno,
-	    @Param("apMaterno") String apMaterno,
-	    @Param("nombres") String nombres
-	);
-	
-	
-	//Para cuando se da click al botón FINALIZAR PRE INTERNAMIENTO
+			@Param("apPaterno") String apPaterno,
+			@Param("apMaterno") String apMaterno,
+			@Param("nombres") String nombres);
+
+	// Para cuando se da click al botón FINALIZAR PRE INTERNAMIENTO
 	@Modifying
 	@Transactional
 	@Query(value = """
-	    update cred_ctacte
-	       set estado = '0'
-	     where id_ctacte = :idCtacte
-	    """, nativeQuery = true)
+			update cred_ctacte
+			   set estado = '0'
+			 where id_ctacte = :idCtacte
+			""", nativeQuery = true)
 	int finalizarCuenta(@Param("idCtacte") String idCtacte);
+
+	// Traer datos PASO 2 - FORMULARIO preinternamiento
+
 }

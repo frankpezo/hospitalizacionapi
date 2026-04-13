@@ -23,10 +23,18 @@ public interface HospitalizacionInternamientoRepository
 	            a.id_int,
 	            a.id_ctacte,
 	            a.id_medico,
+	            a.id_especialidad,
+	            a.tipo_int,
+	            a.sucursal,
+	            a.paquete,
 	            nvl(nombre(a.id_medico), ' ') medico,
 	            especialidad(a.id_especialidad) esp,
-	            to_char(a.fecha_pre, 'dd/mm/yyyy') fecha_pre
+	            to_char(a.fecha_pre, 'dd/mm/yyyy') fecha_pre,
+	            nvl(r.nombre, '') resp_nombre,
+	            nvl(r.direc, '') resp_direc,
+	            nvl(r.fono, '') resp_fono
 	        from hosp_int a
+	        left join hosp_int_resp r on r.id_int = a.id_int
 	        where a.id_int = :idInt
 	        """, nativeQuery = true)
 	
