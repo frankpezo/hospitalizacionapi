@@ -83,4 +83,19 @@ public class PreinternamientoDiagnosticoService implements PreinternamientoDiagn
 
         return updHospInt > 0 && updCuenta > 0 && updPacDiag >= 0;
     }
+    
+    //Eliminar elemento de la tabla de diagnóstico
+    @Override
+    @Transactional
+    public int eliminarDiagnostico(String idInt, String idDiag) {
+    if (idInt == null || idInt.isBlank()) {
+    throw new IllegalArgumentException("Debe enviar idInt");
+    }
+    if (idDiag == null || idDiag.isBlank()) {
+    throw new IllegalArgumentException("Debe enviar idDiag");
+    }
+
+    return repository.eliminarDiagnostico(idInt, idDiag);
+    }
+    
 }

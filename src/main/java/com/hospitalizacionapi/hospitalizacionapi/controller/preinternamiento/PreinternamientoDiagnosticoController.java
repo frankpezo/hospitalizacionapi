@@ -5,6 +5,7 @@ import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -122,6 +123,37 @@ public class PreinternamientoDiagnosticoController {
 	            response.put("mensaje", "Error al finalizar: " + e.getMessage());
 	            return ResponseEntity.status(500).body(response);
 	        }
+	    }
+	    
+	    //ELIMINAR ELEMENTO DE LA TABLA DIAGNÓSTICO
+	    @DeleteMapping("/eliminarpreintdiagnostico/{idInt}/{idDiag}")
+	    public ResponseEntity<Map<String, Object>> eliminarDiagnostico(
+	    @PathVariable String idInt,
+	    @PathVariable String idDiag) {
+
+	    Map<String, Object> response = new HashMap<>();
+
+	    try {
+	    int filas = service.eliminarDiagnostico(idInt, idDiag);
+
+	    if (filas <= 0) {
+	    throw new IllegalArgumentException("No se encontró diagnóstico para eliminar");
+	    }
+
+	    response.put("estado", "success");
+	    response.put("mensaje", "Diagnóstico eliminado correctamente");
+	    return ResponseEntity.ok(response);
+
+	    } catch (IllegalArgumentException e) {
+	    response.put("estado", "error");
+	    response.put("mensaje", e.getMessage());
+	    return ResponseEntity.badRequest().body(response);
+
+	    } catch (Exception e) {
+	    response.put("estado", "error");
+	    response.put("mensaje", "Error al eliminar diagnóstico: " + e.getMessage());
+	    return ResponseEntity.status(500).body(response);
+	    }
 	    }
 	
 }

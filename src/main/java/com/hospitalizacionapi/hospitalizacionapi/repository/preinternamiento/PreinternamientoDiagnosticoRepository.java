@@ -40,4 +40,15 @@ public interface PreinternamientoDiagnosticoRepository extends JpaRepository<Pre
 	       where id_int = :idInt
 	      """, nativeQuery = true)
 	  int finalizarPacDiag(@Param("idInt") String idInt);
+	  
+	  
+	  //Para eliminar elemento de la tabla de diagnostico
+	  @Modifying
+	  @Transactional
+	  @Query(value = """
+	      delete from pac_diag
+	      where id_int = :idInt
+	        and id_diag = :idDiag
+	      """, nativeQuery = true)
+	  int eliminarDiagnostico(@Param("idInt") String idInt, @Param("idDiag") String idDiag);
 }
