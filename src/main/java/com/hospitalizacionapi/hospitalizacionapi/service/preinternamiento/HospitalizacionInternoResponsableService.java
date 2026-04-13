@@ -15,8 +15,17 @@ public class HospitalizacionInternoResponsableService {
 	}
 
 	public HospitalizacionInternoResponsable guardar(HospitalizacionInternoResponsableDto dto) {
-		HospitalizacionInternoResponsable entity = new HospitalizacionInternoResponsable();
-		entity.setIdResp(generarIdUnico()); // Genera el ID aquí
+		if (dto == null || dto.getIdInt() == null || dto.getIdInt().isBlank()) {
+			throw new IllegalArgumentException("Debe enviar idInt para responsable");
+		}
+
+		HospitalizacionInternoResponsable entity = repository.findFirstByIdInt(dto.getIdInt())
+				.orElseGet(HospitalizacionInternoResponsable::new);
+
+		if (entity.getIdResp() == null || entity.getIdResp().isBlank()) {
+			entity.setIdResp(generarIdUnico()); // Nuevo
+		}
+
 		entity.setIdInt(dto.getIdInt());
 		entity.setNombre(dto.getNombre());
 		entity.setDirec(dto.getDirec());
