@@ -1,7 +1,7 @@
 package com.hospitalizacionapi.hospitalizacionapi.dto.preinternamiento;
 
 public interface VerPreinternamientoDiagnosticoProjection {
-	String getIdDialog();
+	String getIdDiag();
 	String getIdInt();
 	String getIdCtacte();
 	String getFecha();
