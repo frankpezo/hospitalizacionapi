@@ -3,7 +3,6 @@ package com.hospitalizacionapi.hospitalizacionapi.controller.preinternamiento;
 import java.util.HashMap;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -23,137 +22,134 @@ import jakarta.servlet.http.HttpSession;
 @RestController
 @RequestMapping("/api")
 public class PreinternamientoDiagnosticoController {
-	
 
-	private final PreinternamientoDiagnosticoService service; 
-	
+	private final PreinternamientoDiagnosticoService service;
+
 	public PreinternamientoDiagnosticoController(PreinternamientoDiagnosticoService service) {
-			this.service = service; 
+		this.service = service;
 	}
-	
-	
-	   @PostMapping("/preinternamientodiagnostico")
-	    public ResponseEntity<Map<String, Object>> guardar(
-	            @RequestBody preinternamientoDiagnosticoDto request,
-	            HttpSession session) {
 
-	        Map<String, Object> response = new HashMap<>();
+	@PostMapping("/preinternamientodiagnostico")
+	public ResponseEntity<Map<String, Object>> guardar(
+			@RequestBody preinternamientoDiagnosticoDto request,
+			HttpSession session) {
 
-	        try {
-	            PreinternamientoDiagnosticoEntity guardado = service.guardarDiagnostico(request);
+		Map<String, Object> response = new HashMap<>();
 
-	            response.put("estado", "success");
-	            response.put("mensaje", "Se registró diagnóstico correctamente");
-	            response.put("idInt", guardado.getIdInt());
-	            response.put("idDiag", guardado.getIdDiag());
+		try {
+			PreinternamientoDiagnosticoEntity guardado = service.guardarDiagnostico(request);
 
-	            return ResponseEntity.ok(response);
+			response.put("estado", "success");
+			response.put("mensaje", "Se registró diagnóstico correctamente");
+			response.put("idInt", guardado.getIdInt());
+			response.put("idDiag", guardado.getIdDiag());
 
-	        } catch (IllegalArgumentException e) {
-	            response.put("estado", "error");
-	            response.put("mensaje", e.getMessage());
-	            return ResponseEntity.badRequest().body(response);
+			return ResponseEntity.ok(response);
 
-	        } catch (Exception e) {
-	            response.put("estado", "error");
-	            response.put("mensaje", "Error al registrar: " + e.getMessage());
-	            return ResponseEntity.status(500).body(response);
-	        }
-	    }
-	
-	    @GetMapping("/verpreintodiagnostico/{idInt}")
-	    public ResponseEntity<Map<String, Object>> verPreinternamientoDiagnostico(
-	            @PathVariable String idInt) {
+		} catch (IllegalArgumentException e) {
+			response.put("estado", "error");
+			response.put("mensaje", e.getMessage());
+			return ResponseEntity.badRequest().body(response);
 
-	        Map<String, Object> response = new HashMap<>();
+		} catch (Exception e) {
+			response.put("estado", "error");
+			response.put("mensaje", "Error al registrar: " + e.getMessage());
+			return ResponseEntity.status(500).body(response);
+		}
+	}
 
-	        try {
-	            if (idInt == null || idInt.isBlank()) {
-	                throw new IllegalArgumentException("Debe enviar idInt");
-	            }
+	@GetMapping("/verpreintodiagnostico/{idInt}")
+	public ResponseEntity<Map<String, Object>> verPreinternamientoDiagnostico(
+			@PathVariable String idInt) {
 
-	            var lista = service.verPreinternamientoDiagnostico(idInt);
+		Map<String, Object> response = new HashMap<>();
 
-	            response.put("estado", "success");
-	            response.put("total", lista.size());
-	            response.put("diagnosticos", lista);
+		try {
+			if (idInt == null || idInt.isBlank()) {
+				throw new IllegalArgumentException("Debe enviar idInt");
+			}
 
-	            return ResponseEntity.ok(response);
+			var lista = service.verPreinternamientoDiagnostico(idInt);
 
-	        } catch (IllegalArgumentException e) {
-	            response.put("estado", "error");
-	            response.put("mensaje", e.getMessage());
-	            return ResponseEntity.badRequest().body(response);
+			response.put("estado", "success");
+			response.put("total", lista.size());
+			response.put("diagnosticos", lista);
 
-	        } catch (Exception e) {
-	            response.put("estado", "error");
-	            response.put("mensaje", "Error al obtener diagnósticos: " + e.getMessage());
-	            return ResponseEntity.status(500).body(response);
-	        }
-	    }
-	    
-	    //Finalizar el preinternamiento
-	    @PostMapping("/finalizarpreinternamiento")
-	    public ResponseEntity<Map<String, Object>> finalizarPreinternamiento(
-	            @RequestBody FinalizarPreinternamientoRequest request) {
+			return ResponseEntity.ok(response);
 
-	        Map<String, Object> response = new HashMap<>();
+		} catch (IllegalArgumentException e) {
+			response.put("estado", "error");
+			response.put("mensaje", e.getMessage());
+			return ResponseEntity.badRequest().body(response);
 
-	        try {
-	            boolean ok = service.finalizarPreinternamiento(
-	                    request.getIdInt(),
-	                    request.getIdCtacte()
-	            );
+		} catch (Exception e) {
+			response.put("estado", "error");
+			response.put("mensaje", "Error al obtener diagnósticos: " + e.getMessage());
+			return ResponseEntity.status(500).body(response);
+		}
+	}
 
-	            if (!ok) {
-	                throw new IllegalArgumentException("No se pudo finalizar el pre internamiento");
-	            }
+	// Finalizar el preinternamiento
+	@PostMapping("/finalizarpreinternamiento")
+	public ResponseEntity<Map<String, Object>> finalizarPreinternamiento(
+			@RequestBody FinalizarPreinternamientoRequest request) {
 
-	            response.put("estado", "success");
-	            response.put("mensaje", "Pre internamiento finalizado correctamente");
-	            return ResponseEntity.ok(response);
+		Map<String, Object> response = new HashMap<>();
 
-	        } catch (IllegalArgumentException e) {
-	            response.put("estado", "error");
-	            response.put("mensaje", e.getMessage());
-	            return ResponseEntity.badRequest().body(response);
+		try {
+			boolean ok = service.finalizarPreinternamiento(
+					request.getIdInt(),
+					request.getIdCtacte());
 
-	        } catch (Exception e) {
-	            response.put("estado", "error");
-	            response.put("mensaje", "Error al finalizar: " + e.getMessage());
-	            return ResponseEntity.status(500).body(response);
-	        }
-	    }
-	    
-	    //ELIMINAR ELEMENTO DE LA TABLA DIAGNÓSTICO
-	    @DeleteMapping("/eliminarpreintdiagnostico/{idInt}/{idDiag}")
-	    public ResponseEntity<Map<String, Object>> eliminarDiagnostico(
-	    @PathVariable String idInt,
-	    @PathVariable String idDiag) {
+			if (!ok) {
+				throw new IllegalArgumentException("No se pudo finalizar el pre internamiento");
+			}
 
-	    Map<String, Object> response = new HashMap<>();
+			response.put("estado", "success");
+			response.put("mensaje", "Pre internamiento finalizado correctamente");
+			return ResponseEntity.ok(response);
 
-	    try {
-	    int filas = service.eliminarDiagnostico(idInt, idDiag);
+		} catch (IllegalArgumentException e) {
+			response.put("estado", "error");
+			response.put("mensaje", e.getMessage());
+			return ResponseEntity.badRequest().body(response);
 
-	    if (filas <= 0) {
-	    throw new IllegalArgumentException("No se encontró diagnóstico para eliminar");
-	    }
+		} catch (Exception e) {
+			response.put("estado", "error");
+			response.put("mensaje", "Error al finalizar: " + e.getMessage());
+			return ResponseEntity.status(500).body(response);
+		}
+	}
 
-	    response.put("estado", "success");
-	    response.put("mensaje", "Diagnóstico eliminado correctamente");
-	    return ResponseEntity.ok(response);
+	// ELIMINAR ELEMENTO DE LA TABLA DIAGNÓSTICO
+	@DeleteMapping("/eliminarpreintdiagnostico/{idInt}/{idDiag}")
+	public ResponseEntity<Map<String, Object>> eliminarDiagnostico(
+			@PathVariable String idInt,
+			@PathVariable String idDiag) {
 
-	    } catch (IllegalArgumentException e) {
-	    response.put("estado", "error");
-	    response.put("mensaje", e.getMessage());
-	    return ResponseEntity.badRequest().body(response);
+		Map<String, Object> response = new HashMap<>();
 
-	    } catch (Exception e) {
-	    response.put("estado", "error");
-	    response.put("mensaje", "Error al eliminar diagnóstico: " + e.getMessage());
-	    return ResponseEntity.status(500).body(response);
-	    }
-	    }
-	
+		try {
+			int filas = service.eliminarDiagnostico(idInt, idDiag);
+
+			if (filas <= 0) {
+				throw new IllegalArgumentException("No se encontró diagnóstico para eliminar");
+			}
+
+			response.put("estado", "success");
+			response.put("mensaje", "Diagnóstico eliminado correctamente");
+			return ResponseEntity.ok(response);
+
+		} catch (IllegalArgumentException e) {
+			response.put("estado", "error");
+			response.put("mensaje", e.getMessage());
+			return ResponseEntity.badRequest().body(response);
+
+		} catch (Exception e) {
+			response.put("estado", "error");
+			response.put("mensaje", "Error al eliminar diagnóstico: " + e.getMessage());
+			return ResponseEntity.status(500).body(response);
+		}
+	}
+
 }
