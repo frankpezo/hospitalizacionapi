@@ -51,4 +51,10 @@ public interface HospitalizacionInternamientoRepository
 	        """, nativeQuery = true)
 int finalizarHospInt(@Param("idInt") String idInt);
 	
+	
+	//Para obtener el detalle cuenta
+
+@Query(value = "SELECT id_ctacte FROM hosp_int WHERE id_int = :idInt", nativeQuery = true)
+String findIdCtacteByIdInt(@Param("idInt") String idInt);
+	
 }
