@@ -95,6 +95,6 @@ public interface CuentaRepository extends JpaRepository<CuentaEntity, String> {
 			""", nativeQuery = true)
 	int finalizarCuenta(@Param("idCtacte") String idCtacte);
 
-	// Traer datos PASO 2 - FORMULARIO preinternamiento
+
 
 }
