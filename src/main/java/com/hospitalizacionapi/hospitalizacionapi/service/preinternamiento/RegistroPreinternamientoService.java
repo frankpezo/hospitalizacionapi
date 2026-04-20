@@ -79,6 +79,7 @@ public class RegistroPreinternamientoService {
                     .orElseThrow(() -> new IllegalArgumentException(
                             "No existe la cuenta con id_ctacte: " + request.getInternamiento().getIdCtacte()));
             cuenta.setIdLiqUser(request.getIdLiqUser());
+            cuenta.setTitular(request.getResponsable().getNombre()); 
             cuentaRepository.save(cuenta);
         }
     }
