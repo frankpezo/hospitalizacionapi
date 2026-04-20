@@ -35,6 +35,9 @@ public class PreInternamientoDetalleService {
         dto.setResponsableNombre(row.getResp_nombre());
         dto.setResponsableDirec(row.getResp_direc());
         dto.setResponsableFono(row.getResp_fono());
+        dto.setNroHab(row.getNro_Hab());
+        dto.setTipoHab(row.getTipo_Hab());
+        
 		
 		return dto; 
 	}
