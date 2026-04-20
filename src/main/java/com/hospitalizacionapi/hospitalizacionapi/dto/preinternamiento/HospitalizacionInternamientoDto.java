@@ -1,6 +1,8 @@
 package com.hospitalizacionapi.hospitalizacionapi.dto.preinternamiento;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 
 public class HospitalizacionInternamientoDto {
 	   private String idInt;
@@ -14,12 +16,17 @@ public class HospitalizacionInternamientoDto {
 	   private String paquete;
 	   private LocalDateTime fechaPre;
 	   private String userPre;
+	   //Para formulario preinternamiento
+	   private String nroHab;
+	   private String tipoHab;
+
+
 	   
 	  
 	   public HospitalizacionInternamientoDto() {}
 	   public HospitalizacionInternamientoDto(
 			   String idInt, String idCtacte, String idMedico, String idEspecialidad, String tipoInt, String estado, 
-			   String idPersonalUser, String sucursal, String paquete, LocalDateTime fechaPre, String userPre) {
+			   String idPersonalUser, String sucursal, String paquete, LocalDateTime fechaPre, String userPre, String nroHab, String tipoHab) {
 	   
 		   		this.idInt = idInt;
 		   		this.idCtacte = idCtacte;
@@ -32,6 +39,9 @@ public class HospitalizacionInternamientoDto {
 		   	    this.paquete = paquete;
 		   	    this.fechaPre = fechaPre;
 		   	    this.userPre = userPre;
+		   	    //
+		   	    this.nroHab = nroHab;
+		   	    this.tipoHab = tipoHab;
 		   		
 	   }
 	   
@@ -69,6 +79,13 @@ public class HospitalizacionInternamientoDto {
 	    
 	    public String getUserPre() {return userPre; }
 	    public void setUserPre(String userPre) {this.userPre = userPre;}
-	   
+	    
+	    //Formulario internamiento previo
+	    public String getNroHab() {return nroHab; }
+	    public void setNroHab(String nroHab) {this.nroHab = nroHab; }
+	    
+	    public String getTipoHab() {return tipoHab; }
+	    public void setTipoHab(String tipoHab) {this.tipoHab = tipoHab; }
+	
     
 }

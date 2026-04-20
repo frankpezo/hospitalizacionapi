@@ -61,4 +61,26 @@ public class RegistroPreinternamientoService {
 
         return internamientoGuardado.getIdInt();
     }
+
+    @Transactional
+    public void actualizarCompleto(RegistroPreinternamientoRequestDto request) {
+        // Actualizar internamiento
+        if (request.getInternamiento() != null && request.getInternamiento().getIdInt() != null) {
+            internamientoService.actualizarParcial(request.getInternamiento());
+        }
+        // Actualizar responsable
+        if (request.getResponsable() != null && request.getResponsable().getIdInt() != null) {
+            responsableService.actualizarParcial(request.getResponsable());
+        }
+        // Actualizar idLiqUser en cuenta
+        if (request.getIdLiqUser() != null && request.getInternamiento() != null
+                && request.getInternamiento().getIdCtacte() != null) {
+            CuentaEntity cuenta = cuentaRepository.findById(request.getInternamiento().getIdCtacte())
+                    .orElseThrow(() -> new IllegalArgumentException(
+                            "No existe la cuenta con id_ctacte: " + request.getInternamiento().getIdCtacte()));
+            cuenta.setIdLiqUser(request.getIdLiqUser());
+            cuenta.setTitular(request.getResponsable().getNombre()); 
+            cuentaRepository.save(cuenta);
+        }
+    }
 }

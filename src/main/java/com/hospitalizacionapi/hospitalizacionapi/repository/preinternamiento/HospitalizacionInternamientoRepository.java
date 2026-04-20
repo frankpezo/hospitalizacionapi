@@ -27,6 +27,8 @@ public interface HospitalizacionInternamientoRepository
 	            a.tipo_int,
 	            a.sucursal,
 	            a.paquete,
+	                  a.nro_hab, 
+                A.tipo_hab,
 	            nvl(nombre(a.id_medico), ' ') medico,
 	            especialidad(a.id_especialidad) esp,
 	            to_char(a.fecha_pre, 'dd/mm/yyyy') fecha_pre,

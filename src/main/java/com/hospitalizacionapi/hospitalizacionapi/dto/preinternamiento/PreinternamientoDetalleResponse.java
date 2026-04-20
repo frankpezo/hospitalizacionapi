@@ -14,6 +14,9 @@ public class PreinternamientoDetalleResponse {
     private String responsableNombre;
     private String responsableDirec;
     private String responsableFono;
+    //SEGUNDO FORMULARIO
+    private String nroHab;
+	   private String tipoHab;
 	 
 	 
 	 public PreinternamientoDetalleResponse() {}
@@ -72,5 +75,13 @@ public class PreinternamientoDetalleResponse {
 	 
 	 public String getResponsableFono() {return responsableFono; }
 	 public void setResponsableFono(String responsableFono) {this.responsableFono = responsableFono; }
+	 //Formulario internamiento previo
+	    public String getNroHab() {return nroHab; }
+	    public void setNroHab(String nroHab) {this.nroHab = nroHab; }
+	    
+	    public String getTipoHab() {return tipoHab; }
+	    public void setTipoHab(String tipoHab) {this.tipoHab = tipoHab; }
+	 
+	 
 
 }

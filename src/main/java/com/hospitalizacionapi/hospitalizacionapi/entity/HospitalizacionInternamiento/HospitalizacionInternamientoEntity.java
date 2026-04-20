@@ -44,11 +44,18 @@ public class HospitalizacionInternamientoEntity {
     @Column(name="user_pre")
     private String userPre;
     
+    //Para formulario internamiento previo 
+    @Column(name="nro_hab")
+    private String nroHab;
+    
+    @Column(name="tipo_hab")
+    private String tipoHab;
+    
     
     public HospitalizacionInternamientoEntity() {}
     public HospitalizacionInternamientoEntity(
     		String idInt, String idCtacte, String idMedico, String idEspecialidad, String tipoInt, String estado, String idPersonalUser,
-    		String sucursal, String paquete, LocalDateTime fechaPre, String userPre
+    		String sucursal, String paquete, LocalDateTime fechaPre, String userPre, String nroHab, String tipoHab
     		) {
     			this.idInt = idInt;
     			this.idCtacte = idCtacte; 
@@ -60,7 +67,9 @@ public class HospitalizacionInternamientoEntity {
     			this.sucursal = sucursal;
     			this.paquete = paquete;
     			this.fechaPre = fechaPre; 
-    			this.userPre = userPre; 
+    			this.userPre = userPre;
+    			this.nroHab = nroHab;
+    			this.tipoHab = tipoHab;
     }
     
     
@@ -97,6 +106,13 @@ public class HospitalizacionInternamientoEntity {
     
     public String getUserPre() {return userPre; }
     public void setUserPre(String userPre) {this.userPre = userPre;}
+    
+    //PARA FORMULARIO INTERNAMIENTO PREVIO
+    public String getNroHab() {return nroHab; }
+    public void setNroHab(String nroHab) {this.nroHab = nroHab; }
+    
+    public String getTipoHab() {return tipoHab; }
+    public void setTipoHab(String tipoHab) {this.tipoHab = tipoHab; }
     
     
     

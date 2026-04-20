@@ -41,6 +41,9 @@ public class HospitalizacionInternamientoService {
 		entity.setTipoInt(dto.getTipoInt());
 		entity.setSucursal(dto.getSucursal());
 		entity.setPaquete(dto.getPaquete());
+		// Para formulario preinternamiento
+		entity.setNroHab(dto.getNroHab());
+		entity.setTipoHab(dto.getTipoHab());
 
 		if (entity.getEstado() == null || entity.getEstado().isBlank()) {
 			entity.setEstado("T"); // Nuevo registro
@@ -55,6 +58,36 @@ public class HospitalizacionInternamientoService {
 		}
 
 		entity.setIdPersonalUser(idPersonalUser);
+		return repository.save(entity);
+	}
+
+	// Actualización parcial: solo actualiza campos no nulos
+	public HospitalizacionInternamientoEntity actualizarParcial(HospitalizacionInternamientoDto dto) {
+		if (dto.getIdInt() == null || dto.getIdInt().isBlank()) {
+			throw new IllegalArgumentException("El idInt es obligatorio para actualizar");
+		}
+		HospitalizacionInternamientoEntity entity = repository.findById(dto.getIdInt())
+				.orElseThrow(
+						() -> new IllegalArgumentException("No existe internamiento con idInt: " + dto.getIdInt()));
+
+		if (dto.getIdCtacte() != null)
+			entity.setIdCtacte(dto.getIdCtacte());
+		if (dto.getIdMedico() != null)
+			entity.setIdMedico(dto.getIdMedico());
+		if (dto.getIdEspecialidad() != null)
+			entity.setIdEspecialidad(dto.getIdEspecialidad());
+		if (dto.getTipoInt() != null)
+			entity.setTipoInt(dto.getTipoInt());
+		if (dto.getSucursal() != null)
+			entity.setSucursal(dto.getSucursal());
+		if (dto.getPaquete() != null)
+			entity.setPaquete(dto.getPaquete());
+		if (dto.getNroHab() != null)
+			entity.setNroHab(dto.getNroHab());
+		if (dto.getTipoHab() != null)
+			entity.setTipoHab(dto.getTipoHab());
+		// Agrega más campos si es necesario
+
 		return repository.save(entity);
 	}
 

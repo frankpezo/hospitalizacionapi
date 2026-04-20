@@ -14,4 +14,6 @@ public interface PreInternamientoDetalleProjection {
     String getResp_nombre();
     String getResp_direc();
     String getResp_fono();
+    String getNro_Hab();
+    String getTipo_Hab();
 }
