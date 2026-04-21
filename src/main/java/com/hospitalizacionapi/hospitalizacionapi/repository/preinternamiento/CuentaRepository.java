@@ -95,6 +95,12 @@ public interface CuentaRepository extends JpaRepository<CuentaEntity, String> {
 			""", nativeQuery = true)
 	int finalizarCuenta(@Param("idCtacte") String idCtacte);
 
+	
+	//Para cuando se de click en botón: FINALIZAR INTERNAMIENTO
+	@Modifying
+	@Transactional
+	@Query(value="UPDATE cred_ctacte SET estado='1' WHERE id_ctacte = :idCtacte", nativeQuery=true)
+	int finalizarInternamientoCredCtacte(@Param("idCtacte") String idCtacte);
 
 
 }
