@@ -36,6 +36,8 @@ public class HospitalizacionInternamientoService {
 		}
 
 		entity.setIdCtacte(dto.getIdCtacte());
+		entity.setFecha(dto.getFecha());
+		entity.setHora(dto.getHora());
 		entity.setIdMedico(dto.getIdMedico());
 		entity.setIdEspecialidad(dto.getIdEspecialidad());
 		entity.setTipoInt(dto.getTipoInt());
@@ -72,6 +74,10 @@ public class HospitalizacionInternamientoService {
 
 		if (dto.getIdCtacte() != null)
 			entity.setIdCtacte(dto.getIdCtacte());
+		if (dto.getFecha() != null)
+		    entity.setFecha(dto.getFecha());
+		if (dto.getHora() != null)
+		    entity.setHora(dto.getHora());
 		if (dto.getIdMedico() != null)
 			entity.setIdMedico(dto.getIdMedico());
 		if (dto.getIdEspecialidad() != null)

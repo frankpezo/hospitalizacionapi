@@ -7,6 +7,8 @@ import java.time.LocalTime;
 public class HospitalizacionInternamientoDto {
 	   private String idInt;
 	   private String idCtacte;
+	   private LocalDate fecha; 
+	   private LocalTime hora; 
 	   private String idMedico;
 	   private String idEspecialidad;
 	   private String tipoInt; 
@@ -25,11 +27,13 @@ public class HospitalizacionInternamientoDto {
 	  
 	   public HospitalizacionInternamientoDto() {}
 	   public HospitalizacionInternamientoDto(
-			   String idInt, String idCtacte, String idMedico, String idEspecialidad, String tipoInt, String estado, 
+			   String idInt, String idCtacte, LocalDate fecha, LocalTime hora,  String idMedico, String idEspecialidad, String tipoInt, String estado, 
 			   String idPersonalUser, String sucursal, String paquete, LocalDateTime fechaPre, String userPre, String nroHab, String tipoHab) {
 	   
 		   		this.idInt = idInt;
 		   		this.idCtacte = idCtacte;
+		   		this.fecha = fecha;
+    			this.hora = hora; 
 		   		this.idMedico = idMedico;
 		   		this.idEspecialidad =  idEspecialidad;
 		   		this.tipoInt = tipoInt;
@@ -52,6 +56,12 @@ public class HospitalizacionInternamientoDto {
 	    
 	    public String getIdCtacte() {return idCtacte; }
 	    public void setIdCtacte(String idCtacte) { this.idCtacte = idCtacte; }
+	    
+	    public LocalDate getFecha() {return fecha; }
+	    public void setFecha(LocalDate fecha) {this.fecha = fecha; }
+	    
+	    public LocalTime getHora() {return hora; }
+	    public void setHora(LocalTime hora) {this.hora = hora; }
 	    
 	    public String getIdMedico() {return idMedico; }
 	    public void setIdMedico(String idMedico) {this.idMedico = idMedico; }
