@@ -1,6 +1,8 @@
 package com.hospitalizacionapi.hospitalizacionapi.entity.HospitalizacionInternamiento;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -16,6 +18,12 @@ public class HospitalizacionInternamientoEntity {
    
     @Column(name="id_ctacte")
     private String idCtacte; 
+    
+    @Column(name="fecha")
+    private LocalDate fecha;
+    
+    @Column(name="hora")
+    private LocalTime hora;
     
     @Column(name="id_medico")
     private String idMedico; 
@@ -54,11 +62,13 @@ public class HospitalizacionInternamientoEntity {
     
     public HospitalizacionInternamientoEntity() {}
     public HospitalizacionInternamientoEntity(
-    		String idInt, String idCtacte, String idMedico, String idEspecialidad, String tipoInt, String estado, String idPersonalUser,
+    		String idInt, String idCtacte, LocalDate fecha, LocalTime hora ,String idMedico, String idEspecialidad, String tipoInt, String estado, String idPersonalUser,
     		String sucursal, String paquete, LocalDateTime fechaPre, String userPre, String nroHab, String tipoHab
     		) {
     			this.idInt = idInt;
     			this.idCtacte = idCtacte; 
+    			this.fecha = fecha;
+    			this.hora = hora; 
     			this.idMedico = idMedico;
     			this.idEspecialidad = idEspecialidad;
     			this.tipoInt = tipoInt; 
@@ -79,6 +89,12 @@ public class HospitalizacionInternamientoEntity {
     
     public String getIdCtacte() {return idCtacte; }
     public void setIdCtacte(String idCtacte) { this.idCtacte = idCtacte; }
+    
+    public LocalDate getFecha() {return fecha; }
+    public void setFecha(LocalDate fecha) {this.fecha = fecha; }
+    
+    public LocalTime getHora() {return hora; }
+    public void setHora(LocalTime hora) {this.hora = hora; }
     
     public String getIdMedico() {return idMedico; }
     public void setIdMedico(String idMedico) {this.idMedico = idMedico; }
