@@ -1,5 +1,6 @@
 package com.hospitalizacionapi.hospitalizacionapi.controller.internamiento.busqueda;
 
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -31,6 +32,28 @@ public class ModoPacienteController {
 	        List<ModoPacienteDto> data = service.buscarInternamientoPaciente(apepat, apemat, nombres);
 
 	        Map<String, Object> response = new HashMap<>();
+	        
+	        if ((apepat == null || apepat.isBlank()) &&
+	                (apemat == null || apemat.isBlank()) &&
+	                (nombres == null || nombres.isBlank())) {
+
+	                response.put("estado", "message");
+	                response.put("mensaje", "Ingrese al menos un dato");
+	                response.put("data", Collections.emptyList());
+
+	                return ResponseEntity.ok(response);
+	            }
+
+	        
+	        //Si paciente no tiene cuenta hospitalización
+	        if (data == null || data.isEmpty()) {
+	            response.put("estado", "message");
+	            response.put("mensaje","Paciente sin internamientos registrados");
+	            response.put("data", Collections.emptyList());
+
+	            return ResponseEntity.ok(response);
+	        }
+	        
 	        response.put("estado", "success");
 	        response.put("data", data);
 
