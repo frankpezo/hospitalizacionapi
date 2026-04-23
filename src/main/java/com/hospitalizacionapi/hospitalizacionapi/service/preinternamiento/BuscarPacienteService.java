@@ -76,6 +76,13 @@ public class BuscarPacienteService {
 			var detalles = cuentaRepository.findDetalleByIdCtacte(idCtacte);
 			if (detalles != null && !detalles.isEmpty()) {
 				DetalleCuentaProjection detalle = detalles.get(0); // Toma el primer resultado
+				String nroCuenta = detalle.getNro_ctacte();
+			    if (nroCuenta == null || !nroCuenta.startsWith("800")) {
+			        response.setEstado("error");
+			        response.setMensaje("Paciente no tiene cuenta de hospitalización");
+			        return response;
+			    }
+
 				DetalleCuenta dto = new DetalleCuenta();
 				dto.setIdCtacte(idCtacte);
 				dto.setNumeroCuenta(detalle.getNro_ctacte());
