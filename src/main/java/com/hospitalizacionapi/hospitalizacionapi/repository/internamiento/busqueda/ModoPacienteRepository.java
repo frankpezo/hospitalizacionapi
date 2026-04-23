@@ -16,6 +16,7 @@ public interface ModoPacienteRepository extends JpaRepository<DatosPersonalesEnt
 	@Query(value="""
         SELECT 
             d.id_personal,
+            cc.nro_ctacte,
             d.apepat || ' ' || d.apemat || ' ' || d.nombre AS nombreCompleto,
             d.apepat,
             d.apemat,

@@ -28,7 +28,8 @@ public class ModoPacienteService {
 	                (String) obj[3],
 	                (String) obj[4],
 	                (String) obj[5],
-	                (String) obj[6]
+	                (String) obj[6], 
+	                (String) obj[7]
 	        )).toList();
 		}
 }

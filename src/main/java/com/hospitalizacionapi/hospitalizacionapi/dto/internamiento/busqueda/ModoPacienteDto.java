@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 @JsonPropertyOrder({
     "idPersonal",
+    "nroCtacte",
     "nombreCompleto",
     "nombre",
     "apePat",
@@ -13,6 +14,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 })
 public class ModoPacienteDto {
 	private String idPersonal;
+	private String nroCtacte;
 	private String nombreCompleto;
 	private String apepat;
 	private String apemat;
@@ -21,8 +23,9 @@ public class ModoPacienteDto {
 	private String idInt;
 	
 	public ModoPacienteDto() {}
-	public ModoPacienteDto(String idPersonal, String nombreCompleto, String apepat, String apemat, String nombre, String idCtacte, String idInt) {
+	public ModoPacienteDto(String idPersonal, String nroCtacte, String nombreCompleto, String apepat, String apemat, String nombre, String idCtacte, String idInt) {
 		this.idPersonal = idPersonal;
+		this.nroCtacte = nroCtacte;
 		this.nombreCompleto = nombreCompleto;
 		this.apepat = apepat;
 		this.apemat = apemat;
@@ -34,6 +37,9 @@ public class ModoPacienteDto {
 	//GETTERS AND SETTERS
 	public String getIdPersonal() {return idPersonal; }
 	public void setIdPersonal(String idPersonal) {this.idPersonal = idPersonal; }
+	
+	public String getNroCtacte() {return nroCtacte; }
+	public void setNroCtacte(String nroCtacte) {this.nroCtacte = nroCtacte; }
 	
 	public String getNombreCompleto() {return nombreCompleto; }
 	public void setNombreCompleto(String nombreCompleto) {this.nombreCompleto = nombreCompleto; }
