@@ -3,6 +3,8 @@ package com.hospitalizacionapi.hospitalizacionapi.dto.internamiento.busqueda;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+
 public class DetalleCuentaCtacteDto {
 	private String idPersonal;
 	private String idCtacte;
@@ -15,7 +17,9 @@ public class DetalleCuentaCtacteDto {
 	private String limite;
 	private String monedaLimite;
 	private String idEmpresa;
+	@JsonFormat(pattern = "dd/MM/yyyy")
 	private LocalDate fechaInicio;
+	@JsonFormat(pattern = "dd/MM/yyyy")
 	private LocalDate fechaFin;
 	private String idCompania;
 	private String idPlan;
