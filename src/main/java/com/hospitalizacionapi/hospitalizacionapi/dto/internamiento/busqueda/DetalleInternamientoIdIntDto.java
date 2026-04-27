@@ -3,18 +3,22 @@ package com.hospitalizacionapi.hospitalizacionapi.dto.internamiento.busqueda;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+
 public class DetalleInternamientoIdIntDto {
 	private String idCtacte;
 	private String idMedico;
 	private String medico;
+	@JsonFormat(pattern = "dd/MM/yyyy")
 	private LocalDate fecha;
 	private String tipoInt;
 	private String nroHab;
 	private LocalTime hora;
 	private String tipoHab; 
+	private String cama;
 	
 	public DetalleInternamientoIdIntDto() {}
-	public DetalleInternamientoIdIntDto(String idCtacte, String idMedico, String medico, LocalDate fecha, String tipoInt, String nroHab, LocalTime hora, String tipoHab) {
+	public DetalleInternamientoIdIntDto(String idCtacte, String idMedico, String medico, LocalDate fecha, String tipoInt, String nroHab, LocalTime hora, String tipoHab, String cama) {
 			this.idCtacte = idCtacte;
 			this.idMedico = idMedico;
 			this.medico = medico;
@@ -23,6 +27,7 @@ public class DetalleInternamientoIdIntDto {
 			this.nroHab = nroHab;
 			this.hora = hora;
 			this.tipoHab = tipoHab;
+			this.cama = cama; 
 	}
 	
 	
@@ -50,5 +55,8 @@ public class DetalleInternamientoIdIntDto {
 	
 	public String getTipoHab() {return tipoHab; }
 	public void setTipoHab(String tipoHab) {this.tipoHab = tipoHab; }
+	
+	public String getCama() {return cama; }
+	public void setCama(String cama) {this.cama = cama; }
 
 }
