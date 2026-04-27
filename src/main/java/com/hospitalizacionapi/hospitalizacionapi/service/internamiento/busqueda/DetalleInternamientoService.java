@@ -29,7 +29,8 @@ public class DetalleInternamientoService {
 			     obj[4] != null ? obj[4].toString() : null,
 			     obj[5] != null ? obj[5].toString() : null,
 			     obj[6] != null ? LocalTime.parse(obj[6].toString().toUpperCase(), DateTimeFormatter.ofPattern("hh:mm a", java.util.Locale.ENGLISH)): null,
-			     obj[7] != null ? obj[7].toString() : null
+			     obj[7] != null ? obj[7].toString() : null,
+			     obj[8] != null ? obj[8].toString() : null
 				)).toList();
 	}
 }
