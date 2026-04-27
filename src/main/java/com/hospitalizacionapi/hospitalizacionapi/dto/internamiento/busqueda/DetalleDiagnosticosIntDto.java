@@ -2,18 +2,22 @@ package com.hospitalizacionapi.hospitalizacionapi.dto.internamiento.busqueda;
 
 import java.time.LocalDate;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+
 public class DetalleDiagnosticosIntDto {
 	private String idDiag;
 	private String idInt;
 	private String idCtacte;
+	@JsonFormat(pattern = "dd/MM/yyyy")
 	private LocalDate fecha;
+	@JsonFormat(pattern = "dd/MM/yyyy")
 	private LocalDate fechaOrd;
 	private String medico;
 	private String cie10;
 	private String tipo;
 	
-	DetalleDiagnosticosIntDto(){}
-	DetalleDiagnosticosIntDto(String idDiag, String idInt, String idCtacte, LocalDate fecha, LocalDate fechaOrd, String medico, String cie10, String tipo){
+	public DetalleDiagnosticosIntDto(){}
+	public DetalleDiagnosticosIntDto(String idDiag, String idInt, String idCtacte, LocalDate fecha, LocalDate fechaOrd, String medico, String cie10, String tipo){
 			this.idDiag = idDiag;
 			this.idInt = idInt;
 			this.idCtacte = idCtacte;
