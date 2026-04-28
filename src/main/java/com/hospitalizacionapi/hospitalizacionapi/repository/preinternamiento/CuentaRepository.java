@@ -25,6 +25,11 @@ public interface CuentaRepository extends JpaRepository<CuentaEntity, String> {
 	List<String> findIdByDatosPaciente(@Param("apPaterno") String apPaterno, @Param("apMaterno") String apMaterno,
 			@Param("nombres") String nombres);
 
+	
+	//VERIFICAR QUE LA ID_CTACTE YA CUENTA CON INTERNAMIENTO
+	@Query(value = "SELECT COUNT(1) FROM hosp_int hi WHERE hi.id_ctacte = :idCtacte AND hi.estado = '1'", nativeQuery = true)
+	int countInternamientoActivo(@Param("idCtacte") String idCtacte);
+	
 	// Traer detalle de la cuenta
 	@Query(value = """
 			SELECT
@@ -69,7 +74,19 @@ public interface CuentaRepository extends JpaRepository<CuentaEntity, String> {
 			        FROM dual
 			    ) AS id_int_activo
 			FROM ctacte_view v
-			WHERE v.id_ctacte = :idCtacte
+			WHERE v.id_ctacte = :idCtacte AND (
+				     NOT EXISTS (
+				          SELECT 1
+				          FROM hosp_int hi
+				          WHERE hi.id_ctacte = v.id_ctacte
+					      )
+				      OR EXISTS (
+				          SELECT 1
+				          FROM hosp_int hi
+				          WHERE hi.id_ctacte = v.id_ctacte
+				            AND hi.estado <> '1'
+				      )
+				)
 			""", nativeQuery = true)
 	List<DetalleCuentaProjection> findDetalleByIdCtacte(@Param("idCtacte") String idCtacte);
 
