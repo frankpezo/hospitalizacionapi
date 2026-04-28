@@ -73,6 +73,14 @@ public class BuscarPacienteService {
 
 		// DetalleCuentaResponse response = new DetalleCuentaResponse();
 		if (idCtacte != null) {
+			
+			//Verificamos que la cuenta ya tenga internamineto registrado
+			if (cuentaRepository.countInternamientoActivo(idCtacte) > 0) {
+		        response.setEstado("alert");
+		        response.setMensaje("Paciente y/o cuenta ya tiene internamiento");
+		        return response;
+		    }
+
 			var detalles = cuentaRepository.findDetalleByIdCtacte(idCtacte);
 			if (detalles != null && !detalles.isEmpty()) {
 				DetalleCuentaProjection detalle = detalles.get(0); // Toma el primer resultado
