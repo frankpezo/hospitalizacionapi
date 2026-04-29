@@ -10,15 +10,15 @@ public class DetalleInternamientoIdIntDto {
 	private String idMedico;
 	private String medico;
 	@JsonFormat(pattern = "dd/MM/yyyy")
-	private LocalDate fecha;
+	private String fecha;
 	private String tipoInt;
 	private String nroHab;
-	private LocalTime hora;
+	private String hora;
 	private String tipoHab; 
 	private String cama;
 	
 	public DetalleInternamientoIdIntDto() {}
-	public DetalleInternamientoIdIntDto(String idCtacte, String idMedico, String medico, LocalDate fecha, String tipoInt, String nroHab, LocalTime hora, String tipoHab, String cama) {
+	public DetalleInternamientoIdIntDto(String idCtacte, String idMedico, String medico, String fecha, String tipoInt, String nroHab, String hora, String tipoHab, String cama) {
 			this.idCtacte = idCtacte;
 			this.idMedico = idMedico;
 			this.medico = medico;
@@ -41,8 +41,8 @@ public class DetalleInternamientoIdIntDto {
 	public String getMedico() {return medico; }
 	public void setMedico(String medico) {this.medico = medico; }	
 	
-	public LocalDate getFecha() {return fecha; }
-	public void setFecha(LocalDate fecha) {this.fecha = fecha; }
+	public String getFecha() {return fecha; }
+	public void setFecha(String fecha) {this.fecha = fecha; }
 	
 	public String getTipoInt() {return tipoInt; }
 	public void setTipoInt(String tipoInt) {this.tipoInt = tipoInt;}
@@ -50,8 +50,8 @@ public class DetalleInternamientoIdIntDto {
 	public String getNroHab() {return nroHab; }
 	public void setNroHab(String nroHab) {this.nroHab = nroHab; }
 	
-	public LocalTime getHora() {return hora; }
-	public void setHora(LocalTime hora) {this.hora = hora; }
+	public String getHora() {return hora; }
+	public void setHora(String hora) {this.hora = hora; }
 	
 	public String getTipoHab() {return tipoHab; }
 	public void setTipoHab(String tipoHab) {this.tipoHab = tipoHab; }
