@@ -25,10 +25,10 @@ public class DetalleInternamientoService {
 				 obj[0] != null ? obj[0].toString() : null,
 			     obj[1] != null ? obj[1].toString() : null,
 			     obj[2] != null ? obj[2].toString() : null,
-			     obj[3] != null ? LocalDate.parse(obj[3].toString(), DateTimeFormatter.ofPattern("dd/MM/yyyy")): null,
+			    		 obj[3] != null ? obj[3].toString() : null, // fecha STRING
 			     obj[4] != null ? obj[4].toString() : null,
 			     obj[5] != null ? obj[5].toString() : null,
-			     obj[6] != null ? LocalTime.parse(obj[6].toString().toUpperCase(), DateTimeFormatter.ofPattern("hh:mm a", java.util.Locale.ENGLISH)): null,
+			    		 obj[6] != null ? obj[6].toString() : null, // hora STRING
 			     obj[7] != null ? obj[7].toString() : null,
 			     obj[8] != null ? obj[8].toString() : null
 				)).toList();
