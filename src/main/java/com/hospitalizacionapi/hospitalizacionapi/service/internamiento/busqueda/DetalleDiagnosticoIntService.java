@@ -28,7 +28,11 @@ public class DetalleDiagnosticoIntService {
 				obj[4] != null ? LocalDate.parse(obj[4].toString(), DateTimeFormatter.ofPattern("yyyyMMdd")) : null,
 				obj[5] != null ? obj[5].toString() : null,
 				obj[6] != null ? obj[6].toString() : null,
-				obj[7] != null ? obj[7].toString() : null)).toList();
+				obj[7] != null ? obj[7].toString() : null,
+				obj[8] != null ? obj[8].toString() : null,
+				obj[9] != null ? obj[9].toString() : null,
+				obj[10] != null ? obj[10].toString() : null
+				)).toList();
 	}
 
 }
