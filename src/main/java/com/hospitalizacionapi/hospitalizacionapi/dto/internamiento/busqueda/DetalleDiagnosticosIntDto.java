@@ -12,17 +12,23 @@ public class DetalleDiagnosticosIntDto {
 	private LocalDate fecha;
 	@JsonFormat(pattern = "dd/MM/yyyy")
 	private LocalDate fechaOrd;
+	private String idEspecialidad;
+	private String especialidad;
+	private String idMedico;
 	private String medico;
 	private String cie10;
 	private String tipo;
 	
 	public DetalleDiagnosticosIntDto(){}
-	public DetalleDiagnosticosIntDto(String idDiag, String idInt, String idCtacte, LocalDate fecha, LocalDate fechaOrd, String medico, String cie10, String tipo){
+	public DetalleDiagnosticosIntDto(String idDiag, String idInt, String idCtacte, LocalDate fecha, LocalDate fechaOrd,String idEspecialidad,String especialidad, String idMedico,String medico, String cie10, String tipo){
 			this.idDiag = idDiag;
 			this.idInt = idInt;
 			this.idCtacte = idCtacte;
 			this.fecha = fecha;
 			this.fechaOrd = fechaOrd;
+			this.idEspecialidad = idEspecialidad;
+			this.especialidad = especialidad; 
+			this.idMedico = idMedico;
 			this.medico = medico;
 			this.cie10 = cie10;
 			this.tipo = tipo;
@@ -43,6 +49,15 @@ public class DetalleDiagnosticosIntDto {
 	
 	public LocalDate getFechaOrd() {return fechaOrd; }
 	public void setFechaOrd(LocalDate fechaOrd) {this.fechaOrd = fechaOrd; }
+	
+	public String getIdEspecialidad() {return idEspecialidad; }
+	public void setIdEspecialidad(String idEspecialidad) {this.idEspecialidad = idEspecialidad; }
+	
+	public String getEspecialidad() {return especialidad; }
+	public void setEspecialidad(String especialidad) {this.especialidad=especialidad; }
+	
+	public String getIdMedico() {return idMedico; }
+	public void setIdMedico(String idMedico) {this.idMedico = idMedico; }
 	
 	public String getMedico() {return medico; }
 	public void setMedico(String medico) {this.medico = medico;}
