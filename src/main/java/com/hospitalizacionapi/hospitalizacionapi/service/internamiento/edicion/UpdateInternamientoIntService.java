@@ -47,8 +47,9 @@ public class UpdateInternamientoIntService {
 					dto.getIdCtacte()
 					);
 			
+			int rowsPacDiag = repository.updatePacDiagEstado(dto.getIdInt());
 			//Validación de resultados, si uno falla se cancela todas 
-			if(rowsHospInt == 0 || rowsHospIntHab == 0 || rowsCtacte == 0 ) {
+			if(rowsHospInt == 0 || rowsHospIntHab == 0 || rowsCtacte == 0  || rowsPacDiag == 0) {
 				throw new RuntimeException("Error al actualizar internamiento");
 			}
 			

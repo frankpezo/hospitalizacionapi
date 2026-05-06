@@ -52,4 +52,14 @@ public interface UpdateInternamientoIdIntRepository extends JpaRepository<HospIn
 		 WHERE id_ctacte = :idCtacte
 				""", nativeQuery= true)
 		int updateCtactetByIdCtacte(@Param("paquete") String paquete, @Param("idCtacte") String idCtacte);
+		
+		
+	// UPDATE ESTADO DIAGNOSTICOS
+		@Modifying
+		@Query(value="""
+					 UPDATE pac_diag
+				     SET estado='1'
+				     WHERE id_int = :idInt
+				""", nativeQuery= true)
+		int updatePacDiagEstado( @Param("idInt") String idInt);
 }
