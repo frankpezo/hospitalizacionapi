@@ -14,6 +14,7 @@ public class UpdateInternamientoIdIntDto {
 	private String cama; 
 	//cred_ctacte
 	private String paquete; 
+
    public UpdateInternamientoIdIntDto() {}
    public UpdateInternamientoIdIntDto(String idInt, String idCtacte, String idEspecialidad, String idMedico, String tipoInt, String sucursal, String nroHab, String tipoHab, 
 		   							  String cama, String paquete
